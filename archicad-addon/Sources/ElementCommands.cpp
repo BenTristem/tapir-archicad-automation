@@ -4280,6 +4280,23 @@ GS::ObjectState GetDetailsOfElementsCommand::Execute (const GS::ObjectState& par
                 typeSpecificDetails.Add ("error", "The details of an Opening are not returned here; use GetOpeningDetails. The id, layerIndex and the other common fields above are the Opening's.");
                 break;
 
+#ifdef ServerMainVers_2800
+            case API_ExternalElemID: {
+                // An MEP element: its details as the MEP commands give them (GetMEPRoutingElements,
+                // GetMEPElementDetails). An external element of another add-on stays unsupported.
+                const std::optional<GS::ObjectState> mepDetails = GetDetailsOfMEPElement (elem.header);
+                if (!mepDetails.has_value ()) {
+                    typeSpecificDetails.Add ("error", "Not yet supported element type");
+                } else if (const GS::ObjectState* error = mepDetails->Get ("error"); error != nullptr) {
+                    GS::UniString message;
+                    error->Get ("message", message);
+                    typeSpecificDetails.Add ("error", message);
+                } else {
+                    typeSpecificDetails = mepDetails.value ();
+                }
+            } break;
+#endif
+
             default:
                 typeSpecificDetails.Add ("error", "Not yet supported element type");
                 break;
