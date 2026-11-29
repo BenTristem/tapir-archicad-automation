@@ -16429,6 +16429,18 @@
                 "$ref": "#/PictureDetails"
             },
             {
+                "$ref": "#/MEPRoutingElementDetails"
+            },
+            {
+                "$ref": "#/MEPRoutingSegmentDetails"
+            },
+            {
+                "$ref": "#/MEPRoutingNodeDetails"
+            },
+            {
+                "$ref": "#/MEPElementDetails"
+            },
+            {
                 "$ref": "#/NotYetSupportedElementTypeDetails"
             }
         ]
