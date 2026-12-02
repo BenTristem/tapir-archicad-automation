@@ -1813,54 +1813,7 @@ GS::ObjectState ReloadLibrariesCommand::Execute (const GS::ObjectState& /*parame
 static const char* GDLDateComponentNames[] = { "year", "month", "day", "hour", "minute", "second" };
 static const USize GDLDateComponentCount = 6;
 
-static GS::UniString GetGDLDateSchema (const char* description)
-{
-    return GS::UniString (R"({
-        "type": "object",
-        "description": ")") + description + R"(",
-        "properties": {
-            "year": {
-                "type": "integer"
-            },
-            "month": {
-                "type": "integer",
-                "description": "1 to 12. Archicad can also report 0, which SetGDLDate accepts back.",
-                "minimum": 0,
-                "maximum": 12
-            },
-            "day": {
-                "type": "integer",
-                "description": "1 to 31. Archicad can also report 0, which SetGDLDate accepts back.",
-                "minimum": 0,
-                "maximum": 31
-            },
-            "hour": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 23
-            },
-            "minute": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 59
-            },
-            "second": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 59
-            }
-        },
-        "additionalProperties": false,
-        "required": [
-            "year",
-            "month",
-            "day",
-            "hour",
-            "minute",
-            "second"
-        ]
-    })";
-}
+
 
 GetGDLDateCommand::GetGDLDateCommand () :
     CommandBase (CommonSchema::Used)
@@ -1874,10 +1827,12 @@ GS::String GetGDLDateCommand::GetName () const
 
 GS::Optional<GS::UniString> GetGDLDateCommand::GetRawResponseSchema () const
 {
-    return GS::UniString (R"({
+    return R"({
         "type": "object",
         "properties": {
-            "date": )") + GetGDLDateSchema ("The date GDL scripts see.") + R"(
+            "date": {
+                "$ref": "#/GDLDate"
+            }
         },
         "additionalProperties": false,
         "required": [
@@ -1914,10 +1869,13 @@ GS::String SetGDLDateCommand::GetName () const
 
 GS::Optional<GS::UniString> SetGDLDateCommand::GetInputParametersSchema () const
 {
-    return GS::UniString (R"({
+    return R"({
         "type": "object",
         "properties": {
-            "date": )") + GetGDLDateSchema ("The date GDL scripts should see, in the format GetGDLDate returns.") + R"(
+            "date": {
+                "$ref": "#/GDLDate",
+                "description": "The date GDL scripts should see, in the format GetGDLDate returns."
+            }
         },
         "additionalProperties": false,
         "required": [
@@ -2513,26 +2471,7 @@ GS::Optional<GS::UniString> GetLibraryPartTypeDetailsCommand::GetRawResponseSche
                     "type": "object",
                     "oneOf": [
                         {
-                            "properties": {
-                                "index": { "type": "integer", "description": "The current index of the library part. It may change when the libraries are reloaded." },
-                                "name": { "type": "string", "description": "The name of the library part." },
-                                "fileName": { "type": "string", "description": "The file name of the library part." },
-                                "unId": { "type": "string", "description": "The full unique ID (main and revision GUID) of the library part." },
-                                "parentUnId": { "type": "string", "description": "The full unique ID of the direct parent subtype of the library part." },
-                                "typeId": { "$ref": "#/LibraryPartType" },
-                                "isPlaceable": { "type": "boolean" },
-                                "isTemplate": { "type": "boolean" },
-                                "objectDetails": {
-                                    "$ref": "#/LibraryPartObjectDetails"
-                                },
-                                "doorWindowDetails": {
-                                    "$ref": "#/LibraryPartDoorWindowDetails"
-                                },
-                                "creatorElementType": { "$ref": "#/ElementType", "description": "The type of the element the library part is placed as (its creator tool). Missing when Archicad does not report one." },
-                                "creatorVariation": { "type": "string", "description": "The four character variation ID of the creator tool, when it is not the generic variation." }
-                            },
-                            "additionalProperties": false,
-                            "required": [ "index", "name", "fileName", "unId", "parentUnId", "typeId", "isPlaceable", "isTemplate" ]
+                            "$ref": "#/LibraryPartTypeDetails"
                         },
                         {
                             "$ref": "#/ErrorItem"
@@ -2697,12 +2636,7 @@ GS::Optional<GS::UniString> IsLibraryPartSubtypeOfCommand::GetRawResponseSchema 
                     "type": "object",
                     "oneOf": [
                         {
-                            "properties": {
-                                "unId": { "type": "string", "description": "The full unique ID of the checked library part." },
-                                "isSubtypeOf": { "type": "boolean", "description": "True if the ancestor is anywhere up the subtype hierarchy of the library part. False for the ancestor itself: a library part is not a subtype of itself." }
-                            },
-                            "additionalProperties": false,
-                            "required": [ "unId", "isSubtypeOf" ]
+                            "$ref": "#/LibraryPartSubtypeCheck"
                         },
                         {
                             "$ref": "#/ErrorItem"
@@ -5059,30 +4993,10 @@ GS::Optional<GS::UniString> GetLibraryPartScriptsCommand::GetInputParametersSche
                     "type": "object",
                     "oneOf": [
                         {
-                            "type": "object",
-                            "properties": {
-                                "libraryPartName": {
-                                    "type": "string",
-                                    "description": "The name of the loaded library part file with its extension, as returned in the fileName field of GetAvailableLibraryParts (e.g. 'My Door.gsm')."
-                                }
-                            },
-                            "additionalProperties": false,
-                            "required": [
-                                "libraryPartName"
-                            ]
+                            "$ref": "#/LibraryPartScriptQueryByName"
                         },
                         {
-                            "type": "object",
-                            "properties": {
-                                "elementId": {
-                                    "$ref": "#/ElementId",
-                                    "description": "An object, lamp, window, door, skylight, zone or curtain wall frame, panel, junction or accessory; the library part it is placed from is read."
-                                }
-                            },
-                            "additionalProperties": false,
-                            "required": [
-                                "elementId"
-                            ]
+                            "$ref": "#/LibraryPartScriptQueryByElement"
                         }
                     ]
                 }
@@ -5237,6 +5151,10 @@ GS::Optional<GS::UniString> GetLibraryPartFileInfoCommand::GetInputParametersSch
             "password": {
                 "type": "string",
                 "description": "The password of password protected library parts. Reading a script of a protected part without the right password is an error for that file."
+            },
+            "includeParameters": {
+                "type": "boolean",
+                "description": "Also returns the parameters of each file with their default values and descriptions, in the format of GetLibraryPartParameterValues. Default is false, so a caller that only wants the scripts gets them even when the parameters of a file cannot be read."
             }
         },
         "additionalProperties": false,
@@ -5291,6 +5209,9 @@ GS::ObjectState GetLibraryPartFileInfoCommand::Execute (const GS::ObjectState& p
     GS::UniString password;
     parameters.Get ("password", password);
 
+    bool includeParameters = false;
+    parameters.Get ("includeParameters", includeParameters);
+
     auto libraryManager = ACAPI::Library::GetLibraryManager ();
     if (libraryManager.IsErr ()) {
         return CreateErrorResponse (libraryManager.UnwrapErr ().kind, "Failed to get the Library Manager.");
@@ -5325,6 +5246,25 @@ GS::ObjectState GetLibraryPartFileInfoCommand::Execute (const GS::ObjectState& p
             continue;
         }
 
+        // The parameters as stored in the file, read the way GetLibraryPartParameterValues reads those of a
+        // loaded part (#1265), when asked for. A file whose parameters cannot be read is then an error, not a file
+        // without parameters.
+        GS::Array<GS::ObjectState> parametersOut;
+        if (includeParameters) {
+            auto gdlParameters = object.GetParameters ();
+            if (gdlParameters.IsErr ()) {
+                filesOut (CreateErrorResponse (gdlParameters.UnwrapErr ().kind, "Failed to read the parameters of the file '" + path + "'" + GetResultErrorText (gdlParameters.UnwrapErr ()) + "."));
+                continue;
+            }
+            // The parameters are still returned when their descriptions cannot be read, only without them.
+            std::vector<GS::UniString> descriptions;
+            auto parameterDescriptions = object.GetParameterDescriptions ();
+            if (parameterDescriptions.IsOk ()) {
+                descriptions = parameterDescriptions.Unwrap ();
+            }
+            parametersOut = LibPartParametersToObjectStates (gdlParameters.Unwrap (), descriptions);
+        }
+
         GS::ObjectState fileOut;
         fileOut.Add ("path", path);
         auto unID = object.GetUnID ();
@@ -5336,6 +5276,12 @@ GS::ObjectState GetLibraryPartFileInfoCommand::Execute (const GS::ObjectState& p
             fileOut.Add ("subTypeUnID", subTypeUnID.Unwrap ().ToUniString ());
         }
         fileOut.Add ("scripts", scriptsOut);
+        if (includeParameters) {
+            const auto& parametersAdder = fileOut.AddList<GS::ObjectState> ("parameters");
+            for (const GS::ObjectState& parameter : parametersOut) {
+                parametersAdder (parameter);
+            }
+        }
         filesOut (fileOut);
     }
 
@@ -5615,17 +5561,7 @@ GS::Optional<GS::UniString> GetLibraryPartParameterValuesCommand::GetInputParame
                 "type": "array",
                 "description": "The library parts to read.",
                 "items": {
-                    "type": "object",
-                    "properties": {
-                        "name": {
-                            "type": "string",
-                            "description": "The name of the loaded library part file with its extension, as returned in the fileName field of GetAvailableLibraryParts (e.g. 'My Door.gsm')."
-                        }
-                    },
-                    "additionalProperties": false,
-                    "required": [
-                        "name"
-                    ]
+                    "$ref": "#/LibraryPartParameterValuesByName"
                 }
             }
         },

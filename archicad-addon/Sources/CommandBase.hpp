@@ -67,6 +67,10 @@ GS::UniString GetOverwriteRefusal (const GS::ObjectState& parameters, const IO::
 // trees first, and one that is in none of them gets APIERR_BADID.
 GSErrCode GetNavigatorItemOfGuid (const API_Guid& guid, API_NavigatorItem& item);
 
+// Frees what ACAPI_Navigator_GetNavigatorView allocates for a view with custom settings (as the
+// DevKit's Navigator_Test example does). Call it on every view ACAPI_Navigator_GetNavigatorView filled.
+void FreeNavigatorView (API_NavigatorView& navigatorView);
+
 // The optional boolean "dryRun" input of the commands that delete or change (#2195), the #/DryRun
 // schema definition. A dry run makes every check of a real run and resolves the same targets, with
 // the same errors, but changes nothing in the project. A command reads the flag once with
@@ -139,7 +143,6 @@ inline API_Guid GetGuidFromDatabaseArrayItem (const GS::ObjectState& os)        
 bool   IsSame2DCoordinate (const API_Coord& c1, const API_Coord& c2);
 bool   IsSame3DCoordinate (const API_Coord3D& c1, const API_Coord3D& c2);
 bool   IsSame2DCoordinate (const GS::ObjectState& o1, const GS::ObjectState& o2);
-bool   IsSame3DCoordinate (const GS::ObjectState& o1, const GS::ObjectState& o2);
 API_Coord   Get2DCoordinateFromObjectState (const GS::ObjectState& objectState);
 API_Coord3D Get3DCoordinateFromObjectState (const GS::ObjectState& objectState);
 API_RGBColor GetColorFromObjectState (const GS::ObjectState& objectState);
@@ -260,6 +263,11 @@ bool ElemDisplayOptionFromString (const GS::UniString& str, API_ElemDisplayOptio
 GS::UniString ViewDepthLimitationToString (API_ElemViewDepthLimitationsID viewDepthLimitation);
 bool ViewDepthLimitationFromString (const GS::UniString& str, API_ElemViewDepthLimitationsID& out);
 
+// API_ColumnType::coreSymbolType (1 Plain, 2 Slash, 3 X, 4 CrossHair) <-> its name (#2858).
+// ToString returns false for a value outside 1-4. Defined in ExtendedElementCommands.cpp.
+bool ColumnCoreSymbolTypeToString (short coreSymbolType, GS::UniString& out);
+bool ColumnCoreSymbolTypeFromString (const GS::UniString& str, short& out);
+
 // API_PolyLineType::drawSegmentMode (0: the line type's dashes restart on every segment,
 // 1: they run continuously over the whole polyline) <-> "SegmentBySegment" / "Continuous".
 // Shared by CreatePolylines and Get/SetDetailsOfElements.
@@ -292,12 +300,14 @@ LineArrows GetLineArrows (T& lineElem)
 #endif
 }
 
-// Adds "startArrow" and "endArrow" (visible, type, size, pen) to the details.
+// Adds "startArrow" and "endArrow" (visible, type, size, pen) to the details, and from Archicad 29
+// "linkedArrowAttributes".
 void AddLineArrowsDetails (GS::ObjectState& os, const LineArrows& arrows);
 
-// Applies the optional "startArrow"/"endArrow" objects of the parameters. Sets changed when either
-// was given. Returns an error text for an unknown type, or, before Archicad 29, for two ends given
-// different types, sizes or pens.
+// Applies the optional "startArrow"/"endArrow" objects and "linkedArrowAttributes" flag of the
+// parameters. Sets changed when any was given. Returns an error text for an unknown type, for
+// linked ends given different sizes or pens, or, before Archicad 29, for two ends given different
+// types, sizes or pens or for linkedArrowAttributes false.
 GS::Optional<GS::UniString> ApplyLineArrows (const GS::ObjectState& parameters, const LineArrows& arrows, bool& changed);
 
 // Marks every arrowhead member in the mask (pass GetLineArrows of the mask's union member).
@@ -510,8 +520,12 @@ GSErrCode GetElementId (const API_Guid& elementGuid, GS::UniString& id);
 
 // Writes the Element ID of an existing element with ACAPI_Element_ChangeElementInfoString
 // (APIDb_ChangeElementInfoStringID before Archicad 27) and reads it back with GetElementId:
-// APIERR_REFUSEDPAR when Archicad did not keep it. Must be called inside an undoable
-// command. Defined in CommandBase.cpp.
+// APIERR_REFUSEDPAR when Archicad did not keep it. When that call refuses the element
+// (APIERR_BADID, APIERR_BADELEMENTTYPE) the elemInfoString memo part is tried instead, and an
+// ID that is not kept then answers with that call's refusal. From Archicad 29 a failed write on a
+// line, arc, circle, polyline, spline or hotspot, which have no Element ID, always answers
+// APIERR_BADELEMENTTYPE, as the Create* commands document (#2762). Must be called inside an
+// undoable command. Defined in CommandBase.cpp.
 GSErrCode ChangeElementId (const API_Guid& elementGuid, const GS::UniString& id);
 
 // Deletes a new element that a create command could not finish (its id or a later setting could

@@ -1531,6 +1531,15 @@ static void AddGuidIfAvailable (GS::ObjectState& os, const char* name, Value&& v
     }
 }
 
+// An MEPOrientation output, the shape ModifyMEPElements takes as orientation.
+static GS::ObjectState CreateMEPOrientationObjectState (const Orientation& orientation)
+{
+    GS::ObjectState orientationOs;
+    orientationOs.Add ("direction", Create3DCoordinateObjectState (API_Coord3D { orientation.direction.x, orientation.direction.y, orientation.direction.z }));
+    orientationOs.Add ("rotation", Create3DCoordinateObjectState (API_Coord3D { orientation.rotation.x, orientation.rotation.y, orientation.rotation.z }));
+    return orientationOs;
+}
+
 // The polyline of a flexible segment goes over JSON as its parts in order: {"type": "Line", "begin",
 // "end"} or {"type": "Spline", "controlPoints"} (FlexibleSegmentPolyline of MEPTypes.hpp).
 static void AddFlexibleSegmentPolyline (GS::ObjectState& os, const char* fieldName, const FlexibleSegmentPolyline& polyline)
@@ -1876,6 +1885,7 @@ static GS::ObjectState CreateMEPRoutingElementDetails (const API_Guid& elemGuid,
         segments (CreateMEPRoutingSegmentDetails (segmentId, *segment));
     }
 
+    std::vector<API_Coord3D> nodePositions;
     const auto& nodes = routingElementOs.AddList<GS::ObjectState> ("nodes");
     for (const ACAPI::MEP::UniqueID& nodeId : routingElement.GetRoutingNodeIds ()) {
         ACAPI::Result<RoutingNode> node = RoutingNode::Get (nodeId);
@@ -1883,119 +1893,17 @@ static GS::ObjectState CreateMEPRoutingElementDetails (const API_Guid& elemGuid,
             continue;
         }
         nodes (CreateMEPRoutingNodeDetails (nodeId, *node));
+        nodePositions.push_back (node->GetPosition ());
+    }
+
+    // The node positions with the key ModifyMEPRoutingElements writes them with, in the same
+    // order of the nodes, so they can be sent back.
+    const auto& nodePositionList = routingElementOs.AddList<GS::ObjectState> ("nodePositions");
+    for (const API_Coord3D& nodePosition : nodePositions) {
+        nodePositionList (Create3DCoordinateObjectState (nodePosition));
     }
 
     return routingElementOs;
-}
-
-// The details of an MEP element (MEPElementDetails) as GetMEPElementDetails gives them, typeName being
-// its GetMEPElementTypeName, or the error response when they cannot be read.
-static GS::ObjectState CreateMEPElementDetails (const API_Guid& elemGuid, const API_Guid& classId, const GS::UniString& typeName)
-{
-    const ACAPI::MEP::UniqueID elemId = Adapter::UniqueID (elemGuid);
-    GS::ObjectState detailsOs;
-    detailsOs.Add ("elementId", CreateGuidObjectState (elemGuid));
-    detailsOs.Add ("type", typeName);
-    detailsOs.Add ("domain", GetMEPElementDomainName (classId));
-
-    // Only these types have data of their own in the MEP API; the routing element is covered by
-    // GetMEPRoutingElements and the ports of every type by GetMEPPorts.
-    if (typeName == "RigidSegment") {
-        ACAPI::Result<ACAPI::MEP::RigidSegment> rigidSegment = ACAPI::MEP::RigidSegment::Get (elemId);
-        if (rigidSegment.IsErr ()) {
-            return CreateErrorResponse (rigidSegment.UnwrapErr ().kind, "Failed to get the rigid segment.");
-        }
-        AddNumberIfAvailable (detailsOs, "insulationThickness", rigidSegment->GetInsulationThickness ());
-        AddElementIdIfAvailable (detailsOs, "routingSegmentId", rigidSegment->GetRoutingSegmentId ());
-    } else if (typeName == "FlexibleSegment") {
-        ACAPI::Result<ACAPI::MEP::FlexibleSegment> flexibleSegment = ACAPI::MEP::FlexibleSegment::Get (elemId);
-        if (flexibleSegment.IsErr ()) {
-            return CreateErrorResponse (flexibleSegment.UnwrapErr ().kind, "Failed to get the flexible segment.");
-        }
-        const auto controlPoints = ToOptional (flexibleSegment->GetControlPoints ());
-        if (controlPoints.has_value ()) {
-            const auto& controlPointList = detailsOs.AddList<GS::ObjectState> ("controlPoints");
-            for (const auto& point : controlPoints.value ()) {
-                controlPointList (Create3DCoordinateObjectState (API_Coord3D { point.x, point.y, point.z }));
-            }
-        }
-        // A flexible segment placed as a polyline (Piping) has its line and spline parts.
-        ACAPI::Result<FlexibleSegmentPolyline> polyline = flexibleSegment->GetPolyline ();
-        if (polyline.IsOk ()) {
-            AddFlexibleSegmentPolyline (detailsOs, "polyline", *polyline);
-        }
-    } else if (typeName == "Elbow") {
-#ifdef ServerMainVers_2900
-        ACAPI::Result<ACAPI::MEP::Elbow> elbow = ACAPI::MEP::Elbow::Get (elemId);
-        if (elbow.IsErr ()) {
-            return CreateErrorResponse (elbow.UnwrapErr ().kind, "Failed to get the elbow.");
-        }
-        AddNumberIfAvailable (detailsOs, "factorRadius", elbow->GetFactorRadius ());
-        AddNumberIfAvailable (detailsOs, "insulationThickness", elbow->GetInsulationThickness ());
-        AddGuidIfAvailable (detailsOs, "preferenceTableId", elbow->GetPreferenceTable ());
-        AddElementIdIfAvailable (detailsOs, "routingNodeId", elbow->GetRoutingNodeId ());
-#else
-        // Archicad 28 has no Elbow class; its elbows are bends (see GetMEPElementTypeName).
-        return CreateErrorResponse (APIERR_NOTSUPPORTED, "The details of elbows are available from Archicad 29.");
-#endif
-    } else if (typeName == "Branch") {
-        ACAPI::Result<ACAPI::MEP::Branch> branch = ACAPI::MEP::Branch::Get (elemId);
-        if (branch.IsErr ()) {
-            return CreateErrorResponse (branch.UnwrapErr ().kind, "Failed to get the branch.");
-        }
-        AddNumberIfAvailable (detailsOs, "branchAngle", branch->GetBranchAngle ());
-        AddNumberIfAvailable (detailsOs, "branchLength", branch->GetBranchLength ());
-        AddNumberIfAvailable (detailsOs, "insulationThickness", branch->GetInsulationThickness ());
-    } else if (typeName == "Transition") {
-        ACAPI::Result<ACAPI::MEP::Transition> transition = ACAPI::MEP::Transition::Get (elemId);
-        if (transition.IsErr ()) {
-            return CreateErrorResponse (transition.UnwrapErr ().kind, "Failed to get the transition.");
-        }
-        AddNumberIfAvailable (detailsOs, "insulationThickness", transition->GetInsulationThickness ());
-        AddNumberIfAvailable (detailsOs, "offsetY", transition->GetOffsetY ());
-        AddNumberIfAvailable (detailsOs, "offsetZ", transition->GetOffsetZ ());
-        AddGuidIfAvailable (detailsOs, "widerPortId", transition->GetWiderPortID ());
-        AddGuidIfAvailable (detailsOs, "narrowerPortId", transition->GetNarrowerPortID ());
-        AddElementIdIfAvailable (detailsOs, "routingNodeId", transition->GetRoutingNodeId ());
-#ifdef ServerMainVers_2900
-        AddGuidIfAvailable (detailsOs, "preferenceTableId", transition->GetPreferenceTable ());
-        AddBoolIfAvailable (detailsOs, "isControlledByPreference", transition->IsControlledByPreference ());
-#endif
-    }
-
-    return detailsOs;
-}
-
-std::optional<GS::ObjectState> GetDetailsOfMEPElement (const API_Elem_Head& header)
-{
-    const API_Guid& classId = header.type.classID;
-    const ACAPI::MEP::UniqueID elemId = Adapter::UniqueID (header.guid);
-    if (IsRoutingElement (classId)) {
-        ACAPI::Result<RoutingElement> routingElement = RoutingElement::Get (elemId);
-        if (routingElement.IsErr ()) {
-            return CreateErrorResponse (routingElement.UnwrapErr ().kind, "Failed to get the routing element.");
-        }
-        return CreateMEPRoutingElementDetails (header.guid, *routingElement);
-    }
-    if (classId == VentilationRoutingSegmentID || classId == PipingRoutingSegmentID || classId == CableCarrierRoutingSegmentID) {
-        ACAPI::Result<RoutingSegment> segment = RoutingSegment::Get (elemId);
-        if (segment.IsErr ()) {
-            return CreateErrorResponse (segment.UnwrapErr ().kind, "Failed to get the routing segment.");
-        }
-        return CreateMEPRoutingSegmentDetails (elemId, *segment);
-    }
-    if (classId == VentilationRoutingNodeID || classId == PipingRoutingNodeID || classId == CableCarrierRoutingNodeID) {
-        ACAPI::Result<RoutingNode> node = RoutingNode::Get (elemId);
-        if (node.IsErr ()) {
-            return CreateErrorResponse (node.UnwrapErr ().kind, "Failed to get the routing node.");
-        }
-        return CreateMEPRoutingNodeDetails (elemId, *node);
-    }
-    const GS::UniString typeName = GetMEPElementTypeName (classId);
-    if (typeName.IsEmpty ()) {
-        return std::nullopt;
-    }
-    return CreateMEPElementDetails (header.guid, classId, typeName);
 }
 
 #endif
@@ -2300,6 +2208,139 @@ GS::ObjectState GetMEPPortsCommand::Execute (const GS::ObjectState& parameters, 
     return CreateErrorResponse (APIERR_NOTSUPPORTED, "This command requires Archicad 27 or newer.");
 #endif
 }
+
+#ifdef ServerMainVers_2800
+
+// The details of an MEP element (MEPElementDetails) as GetMEPElementDetails gives them, typeName being
+// its GetMEPElementTypeName, or the error response when they cannot be read.
+static GS::ObjectState CreateMEPElementDetails (const API_Guid& elemGuid, const API_Guid& classId, const GS::UniString& typeName)
+{
+    const ACAPI::MEP::UniqueID elemId = Adapter::UniqueID (elemGuid);
+    GS::ObjectState detailsOs;
+    detailsOs.Add ("elementId", CreateGuidObjectState (elemGuid));
+    detailsOs.Add ("type", typeName);
+    detailsOs.Add ("domain", GetMEPElementDomainName (classId));
+
+    // Only these types have data of their own in the MEP API; the routing element is covered by
+    // GetMEPRoutingElements and the ports of every type by GetMEPPorts.
+    if (typeName == "RigidSegment") {
+        ACAPI::Result<ACAPI::MEP::RigidSegment> rigidSegment = ACAPI::MEP::RigidSegment::Get (elemId);
+        if (rigidSegment.IsErr ()) {
+            return CreateErrorResponse (rigidSegment.UnwrapErr ().kind, "Failed to get the rigid segment.");
+        }
+        AddNumberIfAvailable (detailsOs, "insulationThickness", rigidSegment->GetInsulationThickness ());
+        AddElementIdIfAvailable (detailsOs, "routingSegmentId", rigidSegment->GetRoutingSegmentId ());
+    } else if (typeName == "FlexibleSegment") {
+        ACAPI::Result<ACAPI::MEP::FlexibleSegment> flexibleSegment = ACAPI::MEP::FlexibleSegment::Get (elemId);
+        if (flexibleSegment.IsErr ()) {
+            return CreateErrorResponse (flexibleSegment.UnwrapErr ().kind, "Failed to get the flexible segment.");
+        }
+        const auto controlPoints = ToOptional (flexibleSegment->GetControlPoints ());
+        if (controlPoints.has_value ()) {
+            const auto& controlPointList = detailsOs.AddList<GS::ObjectState> ("controlPoints");
+            for (const auto& point : controlPoints.value ()) {
+                controlPointList (Create3DCoordinateObjectState (API_Coord3D { point.x, point.y, point.z }));
+            }
+        }
+        // A flexible segment placed as a polyline (Piping) has its line and spline parts.
+        ACAPI::Result<FlexibleSegmentPolyline> polyline = flexibleSegment->GetPolyline ();
+        if (polyline.IsOk ()) {
+            AddFlexibleSegmentPolyline (detailsOs, "polyline", *polyline);
+        }
+        // The size ModifyMEPElements writes with the same keys.
+        AddNumberIfAvailable (detailsOs, "width", flexibleSegment->GetWidth ());
+        AddNumberIfAvailable (detailsOs, "height", flexibleSegment->GetHeight ());
+    } else if (typeName == "Elbow") {
+#ifdef ServerMainVers_2900
+        ACAPI::Result<ACAPI::MEP::Elbow> elbow = ACAPI::MEP::Elbow::Get (elemId);
+        if (elbow.IsErr ()) {
+            return CreateErrorResponse (elbow.UnwrapErr ().kind, "Failed to get the elbow.");
+        }
+        AddNumberIfAvailable (detailsOs, "factorRadius", elbow->GetFactorRadius ());
+        AddNumberIfAvailable (detailsOs, "insulationThickness", elbow->GetInsulationThickness ());
+        AddGuidIfAvailable (detailsOs, "preferenceTableId", elbow->GetPreferenceTable ());
+        AddElementIdIfAvailable (detailsOs, "routingNodeId", elbow->GetRoutingNodeId ());
+#else
+        // Archicad 28 has no Elbow class; its elbows are bends (see GetMEPElementTypeName).
+        return CreateErrorResponse (APIERR_NOTSUPPORTED, "The details of elbows are available from Archicad 29.");
+#endif
+    } else if (typeName == "Branch") {
+        ACAPI::Result<ACAPI::MEP::Branch> branch = ACAPI::MEP::Branch::Get (elemId);
+        if (branch.IsErr ()) {
+            return CreateErrorResponse (branch.UnwrapErr ().kind, "Failed to get the branch.");
+        }
+        AddNumberIfAvailable (detailsOs, "branchAngle", branch->GetBranchAngle ());
+        AddNumberIfAvailable (detailsOs, "branchLength", branch->GetBranchLength ());
+        AddNumberIfAvailable (detailsOs, "insulationThickness", branch->GetInsulationThickness ());
+    } else if (typeName == "Transition") {
+        ACAPI::Result<ACAPI::MEP::Transition> transition = ACAPI::MEP::Transition::Get (elemId);
+        if (transition.IsErr ()) {
+            return CreateErrorResponse (transition.UnwrapErr ().kind, "Failed to get the transition.");
+        }
+        AddNumberIfAvailable (detailsOs, "insulationThickness", transition->GetInsulationThickness ());
+        AddNumberIfAvailable (detailsOs, "offsetY", transition->GetOffsetY ());
+        AddNumberIfAvailable (detailsOs, "offsetZ", transition->GetOffsetZ ());
+        AddGuidIfAvailable (detailsOs, "widerPortId", transition->GetWiderPortID ());
+        AddGuidIfAvailable (detailsOs, "narrowerPortId", transition->GetNarrowerPortID ());
+        AddElementIdIfAvailable (detailsOs, "routingNodeId", transition->GetRoutingNodeId ());
+#ifdef ServerMainVers_2900
+        AddGuidIfAvailable (detailsOs, "preferenceTableId", transition->GetPreferenceTable ());
+        AddBoolIfAvailable (detailsOs, "isControlledByPreference", transition->IsControlledByPreference ());
+#endif
+    }
+
+    // The placement ModifyMEPElements writes, with the same keys and read from the same
+    // ModifiableElement (terminals, accessories, equipment, fittings, flexible segments and the
+    // other modifiable elements), so it can be sent back.
+    ACAPI::Result<ModifiableElement> modifiableElement = ModifiableElement::Get (elemId);
+    if (modifiableElement.IsOk ()) {
+        detailsOs.Add ("anchorPoint", Create3DCoordinateObjectState (modifiableElement->GetAnchorPoint ()));
+        detailsOs.Add ("orientation", CreateMEPOrientationObjectState (modifiableElement->GetOrientation ()));
+        detailsOs.Add ("libraryPartId", CreateGuidObjectState (modifiableElement->GetObjectId ()));
+        // ElementBase::GetObjectXSize and GetObjectYSize exist from Archicad 30 (MEPElementBase.hpp
+        // of the 29 DevKit has neither, and AddElectricalPlacement is in an Archicad 30 block too).
+#ifdef ServerMainVers_3000
+        detailsOs.Add ("xSize", modifiableElement->GetObjectXSize ());
+        detailsOs.Add ("ySize", modifiableElement->GetObjectYSize ());
+#endif
+    }
+
+    return detailsOs;
+}
+
+std::optional<GS::ObjectState> GetDetailsOfMEPElement (const API_Elem_Head& header)
+{
+    const API_Guid& classId = header.type.classID;
+    const ACAPI::MEP::UniqueID elemId = Adapter::UniqueID (header.guid);
+    if (IsRoutingElement (classId)) {
+        ACAPI::Result<RoutingElement> routingElement = RoutingElement::Get (elemId);
+        if (routingElement.IsErr ()) {
+            return CreateErrorResponse (routingElement.UnwrapErr ().kind, "Failed to get the routing element.");
+        }
+        return CreateMEPRoutingElementDetails (header.guid, *routingElement);
+    }
+    if (classId == VentilationRoutingSegmentID || classId == PipingRoutingSegmentID || classId == CableCarrierRoutingSegmentID) {
+        ACAPI::Result<RoutingSegment> segment = RoutingSegment::Get (elemId);
+        if (segment.IsErr ()) {
+            return CreateErrorResponse (segment.UnwrapErr ().kind, "Failed to get the routing segment.");
+        }
+        return CreateMEPRoutingSegmentDetails (elemId, *segment);
+    }
+    if (classId == VentilationRoutingNodeID || classId == PipingRoutingNodeID || classId == CableCarrierRoutingNodeID) {
+        ACAPI::Result<RoutingNode> node = RoutingNode::Get (elemId);
+        if (node.IsErr ()) {
+            return CreateErrorResponse (node.UnwrapErr ().kind, "Failed to get the routing node.");
+        }
+        return CreateMEPRoutingNodeDetails (elemId, *node);
+    }
+    const GS::UniString typeName = GetMEPElementTypeName (classId);
+    if (typeName.IsEmpty ()) {
+        return std::nullopt;
+    }
+    return CreateMEPElementDetails (header.guid, classId, typeName);
+}
+
+#endif
 
 GetMEPElementDetailsCommand::GetMEPElementDetailsCommand () :
     CommandBase (CommonSchema::Used)
@@ -3060,6 +3101,62 @@ GS::Optional<GS::UniString> ModifyMEPRoutingElementsCommand::GetRawResponseSchem
     })";
 }
 
+#ifdef ServerMainVers_2800
+
+// The refusal of a nodePositions change that moves an end node of the route away from the tee
+// (Branch) the route is connected to at that end, or nothing. Each node move is its own undoable
+// modification, after which Archicad reconnects the routes at the node; with the tee left at the
+// old point, Archicad 30 crashed there (TryMergeRoutingElementsAtNodes, #2929), and Tapir has no
+// command that moves a tee. Checked before anything of the item is changed. An end node that keeps
+// its position (within a millimeter) is not refused, so the other nodes of such a route still move.
+static std::optional<GS::UniString> FindEndNodeMovedAwayFromTee (RoutingElement& routingElement, const std::vector<ACAPI::MEP::UniqueID>& nodeIds, const GS::Array<GS::ObjectState>& nodePositions)
+{
+    if (nodeIds.empty () || nodePositions.GetSize () != nodeIds.size ()) {
+        return std::nullopt;
+    }
+    const struct {
+        USize                                   nodeIndex;
+        std::optional<ACAPI::MEP::UniqueID>     portId;
+        const char*                             end;
+    } routeEnds[] = {
+        { 0, routingElement.GetLogicallyConnectedPortIdAtRouteBegin (), "first" },
+        { nodePositions.GetSize () - 1, routingElement.GetLogicallyConnectedPortIdAtRouteEnd (), "last" }
+    };
+    for (const auto& routeEnd : routeEnds) {
+        if (!routeEnd.portId.has_value ()) {
+            continue;
+        }
+        ACAPI::Result<Port> port = Port::Get (routeEnd.portId.value ());
+        if (port.IsErr ()) {
+            continue;
+        }
+        const ACAPI::MEP::UniqueID connectedElementId = port->GetMEPElementId ();
+        if (ACAPI::MEP::Branch::Get (connectedElementId).IsErr ()) {
+            continue;
+        }
+        ACAPI::Result<RoutingNode> node = RoutingNode::Get (nodeIds[routeEnd.nodeIndex]);
+        if (node.IsErr ()) {
+            continue;
+        }
+        const API_Coord3D oldPosition = node->GetPosition ();
+        const API_Coord3D newPosition = Get3DCoordinateFromObjectState (nodePositions[routeEnd.nodeIndex]);
+        const double dx = newPosition.x - oldPosition.x;
+        const double dy = newPosition.y - oldPosition.y;
+        const double dz = newPosition.z - oldPosition.z;
+        if (std::sqrt (dx * dx + dy * dy + dz * dz) <= 0.001) {
+            continue;
+        }
+        return GS::UniString::Printf ("Node %u, the %s node of the route, is connected to the tee (Branch) %T and would move away from it. "
+            "Moving a route end away from its tee can crash Archicad, and Tapir cannot move a tee, so nothing was changed. "
+            "Keep that node at its current position; the route's other nodes can still be moved.",
+            static_cast<UInt32> (routeEnd.nodeIndex), routeEnd.end,
+            APIGuidToString (MEPUniqueIDToAPIGuid (connectedElementId)).ToPrintf ());
+    }
+    return std::nullopt;
+}
+
+#endif
+
 GS::ObjectState ModifyMEPRoutingElementsCommand::Execute (const GS::ObjectState& parameters, GS::ProcessControl& /*processControl*/) const
 {
 #ifdef ServerMainVers_2800
@@ -3163,6 +3260,24 @@ GS::ObjectState ModifyMEPRoutingElementsCommand::Execute (const GS::ObjectState&
                               stories.find (static_cast<short> (floorIndex)) == stories.end ())) {
             executionResults (CreateFailedExecutionResult (APIERR_BADINDEX, "The 'floorIndex' parameter does not refer to an existing story; nothing was changed."));
             continue;
+        }
+
+        // The node positions are checked before anything is changed: a count that does not match
+        // the route, and an end node moved away from its tee (#2929).
+        GS::Array<GS::ObjectState> nodePositions;
+        const bool hasNodePositions = routingElementData.Get ("nodePositions", nodePositions);
+        std::vector<ACAPI::MEP::UniqueID> nodeIds;
+        if (hasNodePositions) {
+            nodeIds = routingElement->GetRoutingNodeIds ();
+            if (nodePositions.GetSize () != nodeIds.size ()) {
+                executionResults (CreateFailedExecutionResult (APIERR_BADPARS, "The size of 'nodePositions' must match the number of nodes of the route."));
+                continue;
+            }
+            const std::optional<GS::UniString> teeRefusal = FindEndNodeMovedAwayFromTee (*routingElement, nodeIds, nodePositions);
+            if (teeRefusal.has_value ()) {
+                executionResults (CreateFailedExecutionResult (APIERR_REFUSEDPAR, teeRefusal.value ()));
+                continue;
+            }
         }
 
         // The width or reference id of each circular segment is checked against its table's rows
@@ -3324,13 +3439,7 @@ GS::ObjectState ModifyMEPRoutingElementsCommand::Execute (const GS::ObjectState&
             }
         }
 
-        GS::Array<GS::ObjectState> nodePositions;
-        if (routingElementData.Get ("nodePositions", nodePositions)) {
-            const std::vector<ACAPI::MEP::UniqueID> nodeIds = routingElement->GetRoutingNodeIds ();
-            if (nodePositions.GetSize () != nodeIds.size ()) {
-                executionResults (CreateFailedExecutionResult (APIERR_BADPARS, "The size of 'nodePositions' must match the number of nodes of the route."));
-                continue;
-            }
+        if (hasNodePositions) {
             for (USize i = 0; i < nodePositions.GetSize (); ++i) {
                 ACAPI::Result<RoutingNode> node = RoutingNode::Get (nodeIds[i]);
                 if (node.IsErr ()) {
@@ -4501,8 +4610,7 @@ GS::Optional<GS::UniString> ModifyMEPPreferenceTablesCommand::GetInputParameters
                 "type": "array",
                 "description": "Reference ids to delete from the reference set of the Piping or Ventilation domain.",
                 "items": {
-                    "type": "integer",
-                    "minimum": 0
+                    "$ref": "#/MEPReferenceId"
                 }
             },
             "anglesToAdd": {
@@ -4536,14 +4644,7 @@ GS::Optional<GS::UniString> ModifyMEPPreferenceTablesCommand::GetRawResponseSche
                 "items": {
                     "oneOf": [
                         {
-                            "type": "object",
-                            "properties": {
-                                "guid": {
-                                    "type": "string"
-                                }
-                            },
-                            "additionalProperties": false,
-                            "required": ["guid"]
+                            "$ref": "#/MEPAddedPreferenceTableId"
                         },
                         {
                             "$ref": "#/FailedExecutionResult"
@@ -5304,14 +5405,6 @@ GS::ObjectState ModifyMEPPreferenceTablesCommand::Execute (const GS::ObjectState
 static GS::ObjectState CreateMEPElementIdObjectState (const ACAPI::MEP::UniqueID& id)
 {
     return CreateElementIdObjectState (MEPUniqueIDToAPIGuid (id));
-}
-
-static GS::ObjectState CreateMEPOrientationObjectState (const Orientation& orientation)
-{
-    GS::ObjectState orientationOs;
-    orientationOs.Add ("direction", Create3DCoordinateObjectState (API_Coord3D { orientation.direction.x, orientation.direction.y, orientation.direction.z }));
-    orientationOs.Add ("rotation", Create3DCoordinateObjectState (API_Coord3D { orientation.rotation.x, orientation.rotation.y, orientation.rotation.z }));
-    return orientationOs;
 }
 
 static void AddElectricalPlacement (GS::ObjectState& os, const ACAPI::MEP::ElementBase& element)
@@ -6848,20 +6941,7 @@ GS::Optional<GS::UniString> ModifyElectricalProjectSettingsCommand::GetInputPara
             "wiringTypesToAdd": {
                 "type": "array",
                 "items": {
-                    "type": "object",
-                    "properties": {
-                        "name": {
-                            "type": "string"
-                        },
-                        "crossSectionalArea": {
-                            "type": "number"
-                        }
-                    },
-                    "additionalProperties": false,
-                    "required": [
-                        "name",
-                        "crossSectionalArea"
-                    ]
+                    "$ref": "#/ElectricalWiringType"
                 }
             },
             "wiringTypesToRemove": {
@@ -6874,20 +6954,7 @@ GS::Optional<GS::UniString> ModifyElectricalProjectSettingsCommand::GetInputPara
             "loadClassificationsToAdd": {
                 "type": "array",
                 "items": {
-                    "type": "object",
-                    "properties": {
-                        "name": {
-                            "type": "string"
-                        },
-                        "demandFactor": {
-                            "type": "number"
-                        }
-                    },
-                    "additionalProperties": false,
-                    "required": [
-                        "name",
-                        "demandFactor"
-                    ]
+                    "$ref": "#/ElectricalLoadClassification"
                 }
             },
             "loadClassificationsToRemove": {
@@ -9770,33 +9837,7 @@ GS::Optional<GS::UniString> RebuildMEPRoutingElementsCommand::GetInputParameters
                 "type": "array",
                 "description": "The routing elements to rebuild. Each is deleted and placed again. Every segment, node and fitting gets a new guid (see guidMap); labels, dimensions and other things attached to them are not carried over. Use ModifyMEPRoutingElements nodePositions instead when the node count stays the same: it keeps every guid.",
                 "items": {
-                    "type": "object",
-                    "properties": {
-                        "routingElementId": {
-                            "$ref": "#/ElementId",
-                            "description": "The routing element (duct, pipe or cable carrier route) to rebuild."
-                        },
-                        "nodeCoordinates": {
-                            "type": "array",
-                            "description": "The new corner points of the route, at least 2, absolute like the polyline GetMEPRoutingElements returns. Fewer or more points than the route has nodes remove or add nodes. Omitted: the route's current polyline.",
-                            "items": {
-                                "$ref": "#/Coordinate3D"
-                            },
-                            "minItems": 2
-                        },
-                        "removeCollinearNodes": {
-                            "type": "boolean",
-                            "description": "Leaves out every inner node that lies on the straight line between its neighbours (within 1 mm), as Purge Unused MEP Nodes does, and every node on top of the previous one. Default false."
-                        },
-                        "resetCustomSegments": {
-                            "type": "boolean",
-                            "description": "True gives every segment and node the route's uncustomized settings, as Reset Custom Segments does. False (default) gives each new segment the size and settings of the old segment it lies along most (within 1 mm), and each new node those of the old node at its position; a segment along no old segment takes the settings of its nearest neighbour along the route (the one before it first), and nodes without an old counterpart take the route's uncustomized settings."
-                        }
-                    },
-                    "additionalProperties": false,
-                    "required": [
-                        "routingElementId"
-                    ]
+                    "$ref": "#/MEPRoutingElementRebuildData"
                 }
             }
         },
@@ -9818,52 +9859,7 @@ GS::Optional<GS::UniString> RebuildMEPRoutingElementsCommand::GetRawResponseSche
                 "items": {
                     "oneOf": [
                         {
-                            "type": "object",
-                            "description": "The rebuilt routing element.",
-                            "properties": {
-                                "elementId": {
-                                    "$ref": "#/ElementId",
-                                    "description": "The rebuilt route: its old guid when Archicad let it keep it, else a new one."
-                                },
-                                "guidMap": {
-                                    "type": "array",
-                                    "description": "The parts of the old route paired with those of the rebuilt one, which all have new guids: a segment with the old segment it lies along most (its rigid segments by order when both segments have the same ends), a node with the old node at its position (its elbows and transitions by order). Every old and every new part is listed once or more; an old segment that two new segments lie along is listed with each.",
-                                    "items": {
-                                        "type": "object",
-                                        "properties": {
-                                            "kind": {
-                                                "type": "string",
-                                                "enum": [ "Segment", "RigidSegment", "Node", "Elbow", "Transition" ],
-                                                "description": "The kind of part. Elbows are called bends in Archicad 28."
-                                            },
-                                            "oldGuid": {
-                                                "$ref": "#/Guid",
-                                                "description": "The guid of the part of the old route. Left out for a new part without an old counterpart."
-                                            },
-                                            "newGuid": {
-                                                "$ref": "#/Guid",
-                                                "description": "The guid of the part of the rebuilt route. Left out for an old part without a new counterpart."
-                                            }
-                                        },
-                                        "additionalProperties": false,
-                                        "required": [
-                                            "kind"
-                                        ]
-                                    }
-                                },
-                                "warnings": {
-                                    "type": "array",
-                                    "description": "What was not carried over: a setting of a segment or node, the layer, home story, renovation status, element ID, a classification, the property values or a connection of the route, and the new segments that lie along old segments of different sizes. Left out when everything was carried over.",
-                                    "items": {
-                                        "type": "string"
-                                    }
-                                }
-                            },
-                            "additionalProperties": false,
-                            "required": [
-                                "elementId",
-                                "guidMap"
-                            ]
+                            "$ref": "#/RebuiltMEPRoutingElement"
                         },
                         {
                             "$ref": "#/ErrorItem"
