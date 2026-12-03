@@ -1700,7 +1700,7 @@ GSErrCode Initialize (void)
         );
         err |= RegisterCommand<CreateFavoritesFromElementsCommand> (
             favoritesCommands, "1.1.2",
-            "Create favorites from the given elements."
+            "Create favorites from the given elements. From Archicad 29 also from MEP elements (routes, terminals, accessories, equipment, fittings, flexible segments, branches and take-offs), with the settings Pick Up Parameters takes from them; for those the folder must exist."
         );
         err |= RegisterCommand<ImportFavoritesCommand> (
             favoritesCommands, "1.5.0",
@@ -1738,7 +1738,7 @@ GSErrCode Initialize (void)
         );
         err |= RegisterCommand<UpdateFavoritesFromElementsCommand> (
             favoritesCommands, "1.5.4",
-            "Update existing favorites from the given elements."
+            "Update existing favorites from the given elements. From Archicad 29 also from MEP elements, as CreateFavoritesFromElements."
         );
         err |= RegisterCommand<RenameFavoritesCommand> (
             favoritesCommands, "1.5.4",
