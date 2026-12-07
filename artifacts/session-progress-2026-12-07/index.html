@@ -62,23 +62,24 @@ code{font-size:14px;overflow-wrap:anywhere}
 </style>
 
 <div class="band"><div class="wrap">
-  <div class="tab">7 Dec 2026, evening</div>
+  <div class="tab">8 Dec 2026, morning</div>
   <div class="top">
     <div>
-      <h1>Archicad 30 migration: four tickets done, a fifth waiting on Archicad 29</h1>
-      <p class="lede">Of ticket 77's twelve, 78, 89 and 84 are done and 79 is mostly done. Ticket 83's fix passes the full suite on Archicad 30 and is now 30's last good build. Archicad 29 is back on its last tested build (f1be669e0) so Master Bedroom Only only ever meets tested code; ticket 83 reaches 29 in an install window agreed with Bedroom.</p>
+      <h1>Overnight: a better tested Tapir on 29, your model checked in 30, and faster read tools</h1>
+      <p class="lede">Archicad 29 runs <code>ben/stable</code> ba2d6f996: Tapir 2.2.0 plus our four fixes, all tested on both versions. A read-only copy of Master Bedroom Only gave identical counts and identical tool output in 29 and 30. Your agents gained five read-only tools; the tools that write wait for you.</p>
       <div class="figs">
-        <div><div class="fig-n">2</div><div class="fig-l">fixes built tonight (84, 83)</div></div>
-        <div><div class="fig-n">#3750</div><div class="fig-l">upstream draft PR opened</div></div>
-        <div><div class="fig-n">22/25</div><div class="fig-l">suite on 29 and 30; same 3 known failures</div></div>
-        <div><div class="fig-n">60/60</div><div class="fig-l">creates from any window, on 30</div></div>
+        <div><div class="fig-n">23/26</div><div class="fig-l">suite on 29 and 30, same 3 known failures</div></div>
+        <div><div class="fig-n">0</div><div class="fig-l">differences in your model, 29 vs 30 (32 databases)</div></div>
+        <div><div class="fig-n">15/15</div><div class="fig-l">Bedroom read tools the same on 30</div></div>
+        <div><div class="fig-n">#3751</div><div class="fig-l">upstream draft PR, plus issue #3752</div></div>
       </div>
     </div>
     <div class="ask">
       <b>Needs you</b>
       <ul>
-        <li><b style="display:inline">Archicad 29 for testing:</b> tell me (or Bedroom) when Master Bedroom Only is closed, so ticket 83 can be tested there and promoted.</li>
-        <li><b style="display:inline">api-needs dashboard is gone:</b> "artifact not found" on this account. Is it on another account, or should I rebuild it?</li>
+        <li><b style="display:inline">Writing tools (issue 86 steps 3, 6):</b> may Bedroom's write guard accept the test bench as a second target, for tests only? Then each writing tool runs on the bench before it touches Master Bedroom Only.</li>
+        <li><b style="display:inline">Graphisoft MCP tools (ticket 81):</b> are you signed in to your Graphisoft ID in Archicad 30, on which licence? Only one tool shows, which means the licence blocks the rest.</li>
+        <li><b style="display:inline">api-needs dashboard is gone:</b> on another account, or rebuild it?</li>
         <li><b style="display:inline">Graphisoft support (ticket 88):</b> needs you signed in to Graphisoft ID in Chrome.</li>
       </ul>
     </div>
@@ -93,72 +94,75 @@ code{font-size:14px;overflow-wrap:anywhere}
 
 <div class="band" style="background:var(--panel)"><div class="wrap cols">
   <div class="card">
-    <h3>84 · GetCollisions from any window: done</h3>
-    <p>Joined walls read "clear" from the 3D window, the plan under every renovation filter, a Section, an Elevation and a Layout; every window keeps its filter. Before: 9 of 18 reads wrongly said "collision".</p>
+    <h3>1 · Tapir: latest release plus our work, tested</h3>
+    <p>Still 2.2.0 (no newer release; you chose not to run upstream main). <code>ben/stable</code> ba2d6f996 is pushed and installed on both versions (add-on 373122213), backed up as last good on both.</p>
     <ul>
-      <li>22/22 on both versions; the new check passes on both.</li>
-      <li>In <code>ben/stable</code> c13a6d7eb, installed on both versions, backed up as last good.</li>
-      <li>Upstream: <a href="https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3750">draft PR #3750</a>, stacked on #3312.</li>
-      <li>Bedroom's <code>clash_model.py</code> no longer needs the 3D window (manor-barn-building 7a7a917c).</li>
-      <li>Limit: from a Layout it refuses if the plan's filter hides an element. Open question: does the plan's or the 3D window's design-option combination decide cuts?</li>
+      <li>Creates from any window (83): <span class="ok">50/50</span> on 29, <span class="ok">60/60</span> on 30; morphs, ducts and terminals land in the model with a Layout or section in front. <a href="https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3751">Draft PR #3751</a>.</li>
+      <li>GetCollisions from any window (84): checks pass on both. <a href="https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3750">#3750</a>.</li>
+      <li>Full suite: 23/26 on both, every test as before.</li>
+      <li>Command docs regenerated for our changes (ticket 85 part 1), so <code>--schema</code> reads what's installed.</li>
     </ul>
   </div>
   <div class="card">
-    <h3>83 · Creates from any window: built, testing</h3>
-    <p>Before the fix, from a Section, Elevation or Layout, on both versions: CreateMorphs failed, and six MEP creates said "success" but put the element in that drawing's own database. Both Archicads then crashed on the stray route.</p>
+    <h3>2 · Archicad 30: your model works there</h3>
+    <p>A read-only copy, <code>Master Bedroom Only AC30.pln</code>, opened in both versions without saving; the original was never opened.</p>
     <ul>
-      <li>Fix: wrap those creates in upstream's floor-plan database guard (moved to <code>CommandBase.hpp</code>, renamed <code>ModelDatabaseScope</code>). Based on upstream main, not stacked.</li>
-      <li>On <code>ben/next</code> 373122213, installed on Archicad 30 only (29 put back on f1be669e0); <code>ben/stable</code> not moved yet.</li>
-      <li>Archicad 30: <span class="ok">60/60</span> and the new check passes; full suite <span class="ok">23/26, as before</span>; backed up as 30's last good.</li>
-      <li>Archicad 29: <span class="wait">waiting</span> for Master Bedroom Only to close.</li>
+      <li>Counts by type, story, layer, renovation status and classification: <span class="ok">0 differences</span> over the plan and 31 views and layouts.</li>
+      <li>15 Bedroom read tools: <span class="ok">same output</span> on both (clash check, checks, cable schedule…). 30 is 0-8% slower; 3D geometry ~11%.</li>
+      <li>Opening in 30 takes over 90 s and stops at "Missing Add-Ons: Library Part Maker" (OK keeps the data). You'll see it too.</li>
+      <li>30-only: <code>GetCurrentViewImage</code> returns the 3D window's picture without the screen (its size is half on Retina: upstream #3752); override combinations can be set by name.</li>
+      <li>No screen-only need turns green on 30 alone, so far.</li>
     </ul>
   </div>
   <div class="card">
-    <h3>78 · Archicad 30 bench failures: done</h3>
-    <p>None of the six was a 30 regression: two test assumptions fixed, two known bugs, one new upstream issue (#3746), two Archicad behaviours recorded. Crash 39 persists on 30 with the same stack; crash 59 is fixed on 30 too.</p>
+    <h3>3 · Faster, cheaper tools for your agents</h3>
+    <p>In manor-barn-building, 8 commits on main, not pushed; 41 test files pass. All read-only, each run live on the copy.</p>
+    <ul>
+      <li><code>model.py read IDs…</code>: 8 elements' layer, story, status, box, links and route ends in 2.5 s, one call.</li>
+      <li><code>after_write.py --before/--after</code>: one close-out report after a change (what moved, new clashes, new check failures).</li>
+      <li><code>clash.py --clearance 25</code>: exact gaps; 101 x 78 morphs in 0.8 s.</li>
+      <li><code>ac.py --index</code>, <code>--schema</code>: what tools exist, and a Tapir command's docs, without reading files.</li>
+      <li>The fake Archicad the tests use had ~45 wrong replies; all fixed and now checked against Tapir's schemas.</li>
+    </ul>
   </div>
   <div class="card">
-    <h3>89 · Library part GUIDs differ in 30: done</h3>
-    <p>Tests now find parts by name. The API doesn't fail silently on a missing part: it answers "not found". Nothing to report upstream.</p>
-  </div>
-  <div class="card">
-    <h3>79 · Test scripts for both versions: mostly done</h3>
-    <p>Save, library and crash scripts follow the version. Left: item 1 (quitting at the Start dialog), item 5, and item 4, which bit again tonight: both relaunches hung behind a start-up dialog the launch helper couldn't see.</p>
+    <h3>Start-up dialogs, now answered</h3>
+    <p>The launcher presses Quit on "License will expire" (renew later) and OK on "Missing Add-Ons", and treats a long-blank start-up box as the Education notice. Relaunches of 29 and 30 tested: ~55 s each. <code>install_candidate.sh &lt;v&gt; --last-good</code> puts back a tested build.</p>
   </div>
   <div class="card">
     <h3>Fork status page</h3>
-    <p><a href="https://claude.ai/artifact/7UsLxgMcZRai2vNPNSoBgx">Tapir Fork Status</a>: 33 changes accepted upstream, 25 of 27 issues fixed, and what <code>ben/stable</code> still carries. Source on branch <code>ben/artifacts</code>.</p>
+    <p><a href="https://claude.ai/artifact/7UsLxgMcZRai2vNPNSoBgx">Tapir Fork Status</a> shows what upstream accepted and what <code>ben/stable</code> still carries, now with #3751.</p>
   </div>
 </div></div>
 
 <div class="band"><div class="wrap">
-  <h2>Builds tonight</h2>
+  <h2>Builds</h2>
   <div class="scroll"><table>
     <thead><tr><th>Build</th><th>What it adds</th><th>Archicad 29.2.1 (5101)</th><th>Archicad 30.0.0 (3001)</th></tr></thead>
     <tbody>
-      <tr><td class="n">7a76126a9</td><td>2.2.0 + DeleteElements under filter + Favorites from MEP</td><td>last good until tonight</td><td>last good until tonight</td></tr>
-      <tr><td class="n">c13a6d7eb</td><td>+ GetCollisions from any window (84)</td><td class="ok">suite clean, 22/22 (as f1be669e0)</td><td class="ok">suite clean, 22/22</td></tr>
-      <tr><td class="n">373122213</td><td>+ creates from any window (83)</td><td class="wait">not installed: 29 kept on f1be669e0</td><td class="ok">suite clean, 23/26; last good</td></tr>
+      <tr><td class="n">7a76126a9</td><td>2.2.0 + DeleteElements under filter + Favorites from MEP</td><td>superseded</td><td>superseded</td></tr>
+      <tr><td class="n">c13a6d7eb</td><td>+ GetCollisions from any window (84)</td><td>superseded</td><td>superseded</td></tr>
+      <tr><td class="n">373122213</td><td>+ creates from any window (83)</td><td class="ok">installed; suite 23/26; last good</td><td class="ok">installed; suite 23/26; last good</td></tr>
     </tbody>
   </table></div>
 </div></div>
 
-<div class="band foot"><div class="wrap">Temporary summary of one session, written from the issue files in <code>issues/</code> (77 to 89), git and GitHub. The issue files stay the record.</div></div>
+<div class="band foot"><div class="wrap">Temporary summary of one night, written from the issue files in <code>issues/</code> (77 to 89), git and GitHub. The issue files stay the record.</div></div>
 
 <script>
 {
   const T=[
     ["78","30 bench failures","done","done"],
-    ["79","scripts for both","part","items 1, 4, 5 left"],
+    ["79","scripts for both","part","items 1, 5 left"],
     ["89","part GUIDs in 30","done","done"],
     ["84","collisions any window","done","PR #3750"],
-    ["83","creates any window","test","29 waits"],
-    ["80","Bedroom copy in 30","","next"],
-    ["81","Graphisoft MCP tools","",""],
-    ["82","other routes on 30","",""],
-    ["85","typed models, docs","",""],
-    ["86","deterministic tools","",""],
-    ["87","PRs, Mac test posts","",""],
+    ["83","creates any window","done","PR #3751"],
+    ["80","Bedroom copy in 30","done","same in 29 and 30"],
+    ["81","Graphisoft MCP tools","block","needs your sign-in"],
+    ["82","other routes on 30","part","2 routes, #3752"],
+    ["85","typed models, docs","part","docs done"],
+    ["86","deterministic tools","part","steps 1, 2, 4 done"],
+    ["87","PRs, Mac test posts","part","#3751, #3752"],
     ["88","Graphisoft support","block","needs sign-in"]
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
