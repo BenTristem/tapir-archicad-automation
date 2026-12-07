@@ -1,0 +1,1684 @@
+{
+ "generated": "2026-12-07",
+ "tag": "2.2.0",
+ "release": {
+  "publishedAt": "2026-12-07T06:15:43Z",
+  "tagName": "2.2.0",
+  "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/releases/tag/2.2.0"
+ },
+ "refs": {
+  "ben/stable": "7a76126a9",
+  "ben/next": "c13a6d7eb",
+  "tag": "cc66ec774"
+ },
+ "installed": {
+  "29": "f1be669e0",
+  "30": "7a76126a9"
+ },
+ "prs": {
+  "merged": [
+   {
+    "closedAt": "2026-12-03T15:35:26Z",
+    "headRefName": "rebuild-mep-routes-keep-solid-links",
+    "isDraft": false,
+    "mergedAt": "2026-12-03T15:35:26Z",
+    "number": 3311,
+    "state": "MERGED",
+    "title": "RebuildMEPRoutingElements: keep the Solid Element Operation links",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3311"
+   },
+   {
+    "closedAt": "2026-12-03T00:30:55Z",
+    "headRefName": "mep-defaults-cablecarrier-flexible-segment",
+    "isDraft": false,
+    "mergedAt": "2026-12-03T00:30:55Z",
+    "number": 3292,
+    "state": "MERGED",
+    "title": "GetMEPToolDefaults, CreateMEPFlexibleSegments: no flexible segment default for cable carriers",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3292"
+   },
+   {
+    "closedAt": "2026-12-02T22:13:11Z",
+    "headRefName": "favorite-get-analytical-support",
+    "isDraft": false,
+    "mergedAt": "2026-12-02T22:13:11Z",
+    "number": 3291,
+    "state": "MERGED",
+    "title": "Favorites: don't end Archicad 29 on Analytical Support and Load Favorites",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3291"
+   },
+   {
+    "closedAt": "2026-11-29T21:14:33Z",
+    "headRefName": "details-of-mep-routes",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:14:33Z",
+    "number": 3170,
+    "state": "MERGED",
+    "title": "GetDetailsOfElements: details of MEP routes and their parts",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3170"
+   },
+   {
+    "closedAt": "2026-11-29T21:14:18Z",
+    "headRefName": "mep-routing-elements-drawn-ends",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:14:18Z",
+    "number": 3169,
+    "state": "MERGED",
+    "title": "GetMEPRoutingElements: the drawn ends of each rigid segment, elbow and transition",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3169"
+   },
+   {
+    "closedAt": "2026-11-29T21:14:04Z",
+    "headRefName": "create-sections-staggered-lines",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:14:04Z",
+    "number": 3168,
+    "state": "MERGED",
+    "title": "CreateSections: staggered section lines (mainCoordinates)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3168"
+   },
+   {
+    "closedAt": "2026-11-29T09:57:19Z",
+    "headRefName": "mep-circular-width-to-reference",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:57:19Z",
+    "number": 3158,
+    "state": "MERGED",
+    "title": "MEP routes: size circular segments by their table's rows, refuse sizes it lacks",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3158"
+   },
+   {
+    "closedAt": "2026-11-29T09:56:19Z",
+    "headRefName": "create-sections-from-any-window",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:56:19Z",
+    "number": 3157,
+    "state": "MERGED",
+    "title": "CreateSections: work from any window",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3157"
+   },
+   {
+    "closedAt": "2026-11-29T09:56:34Z",
+    "headRefName": "mep-3d-bounding-boxes",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:56:33Z",
+    "number": 3156,
+    "state": "MERGED",
+    "title": "Get3DBoundingBoxes: real 3D boxes for MEP routes and their parts",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3156"
+   },
+   {
+    "closedAt": "2026-11-29T09:57:03Z",
+    "headRefName": "mep-home-story-keep-positions",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:57:03Z",
+    "number": 3155,
+    "state": "MERGED",
+    "title": "MEP home story: keep the nodes in place; ModifyMEPRoutingElements floorIndex",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3155"
+   },
+   {
+    "closedAt": "2026-11-29T09:56:48Z",
+    "headRefName": "connect-mep-snap-end-nodes",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:56:48Z",
+    "number": 3154,
+    "state": "MERGED",
+    "title": "ConnectMEPElements: merge routes whose ends differ only by read-back rounding",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3154"
+   },
+   {
+    "closedAt": "2026-11-28T10:02:35Z",
+    "headRefName": "solid-link-no-3d-message",
+    "isDraft": false,
+    "mergedAt": "2026-11-28T10:02:35Z",
+    "number": 3111,
+    "state": "MERGED",
+    "title": "CreateSolidElementLinks: say why a routing segment is refused, and that routes link",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3111"
+   },
+   {
+    "closedAt": "2026-11-25T20:44:53Z",
+    "headRefName": "modify-sections-limited-move",
+    "isDraft": false,
+    "mergedAt": "2026-11-25T20:44:53Z",
+    "number": 3068,
+    "state": "MERGED",
+    "title": "ModifySections: move a Limited section's line on Archicad 29 (write its depth line with it)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3068"
+   },
+   {
+    "closedAt": "2026-11-25T20:44:59Z",
+    "headRefName": "story-visibility-masks",
+    "isDraft": false,
+    "mergedAt": "2026-11-25T20:44:59Z",
+    "number": 3067,
+    "state": "MERGED",
+    "title": "Story visibility: write every field of it (walls, beams, columns, slabs, morphs, curtain walls, railings); CreateMorphs and CreateWalls keep it",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3067"
+   },
+   {
+    "closedAt": "2026-11-25T20:44:47Z",
+    "headRefName": "view-settings-custom-layers",
+    "isDraft": false,
+    "mergedAt": "2026-11-25T20:44:47Z",
+    "number": 3066,
+    "state": "MERGED",
+    "title": "GetViewSettings: return a view's own (custom) layer states; SetViewSettings refuses what Archicad doesn't write",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3066"
+   },
+   {
+    "closedAt": "2026-11-21T05:20:17Z",
+    "headRefName": "modify-embedded-library-part-through-temporary-copy",
+    "isDraft": false,
+    "mergedAt": "2026-11-21T05:20:17Z",
+    "number": 2817,
+    "state": "MERGED",
+    "title": "Modify a part of the embedded library in a temporary copy (SetLibraryPartScripts and the other Set commands)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2817"
+   },
+   {
+    "closedAt": "2026-11-21T05:20:11Z",
+    "headRefName": "delete-elements-in-their-own-database",
+    "isDraft": false,
+    "mergedAt": "2026-11-21T05:20:11Z",
+    "number": 2815,
+    "state": "MERGED",
+    "title": "DeleteElements: delete each element in the database that contains it",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2815"
+   },
+   {
+    "closedAt": "2026-11-12T05:38:29Z",
+    "headRefName": "check-element-id-mep-routes",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T05:38:29Z",
+    "number": 2761,
+    "state": "MERGED",
+    "title": "Check that SetDetailsOfElements sets the element ID of MEP routes",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2761"
+   },
+   {
+    "closedAt": "2026-11-12T05:38:32Z",
+    "headRefName": "about-dialog-build-commit",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T05:38:32Z",
+    "number": 2726,
+    "state": "MERGED",
+    "title": "About dialog: show the commit the add-on was built from",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2726"
+   },
+   {
+    "closedAt": "2026-11-12T00:10:57Z",
+    "headRefName": "save-project-error-messages",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:10:57Z",
+    "number": 2711,
+    "state": "MERGED",
+    "title": "SaveProject: name the error of a failed save",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2711"
+   },
+   {
+    "closedAt": "2026-11-12T00:10:50Z",
+    "headRefName": "rebuild-mep-routing-elements",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:10:50Z",
+    "number": 2710,
+    "state": "MERGED",
+    "title": "Add RebuildMEPRoutingElements: add or remove route nodes, purge, reset custom segments",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2710"
+   },
+   {
+    "closedAt": "2026-11-12T00:10:45Z",
+    "headRefName": "mep-terminal-and-valve-size",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:10:45Z",
+    "number": 2709,
+    "state": "MERGED",
+    "title": "MEP: set port width/height and element size (AC30)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2709"
+   },
+   {
+    "closedAt": "2026-11-12T00:07:03Z",
+    "headRefName": "runner-track-partly-refused-creates",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:07:03Z",
+    "number": 2649,
+    "state": "MERGED",
+    "title": "Test runner: delete the elements of a create step with an error item",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2649"
+   },
+   {
+    "closedAt": "2026-11-12T00:05:53Z",
+    "headRefName": "3d-cut-planes",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:05:53Z",
+    "number": 2618,
+    "state": "MERGED",
+    "title": "Set3DCutPlanes: Archicad's plane equation, planes in force, cut face pen and surface",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2618"
+   },
+   {
+    "closedAt": "2026-11-12T00:05:36Z",
+    "headRefName": "tool-default-property-exceptions",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:05:36Z",
+    "number": 2615,
+    "state": "MERGED",
+    "title": "Tool default property reads: catch Archicad's exceptions",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2615"
+   },
+   {
+    "closedAt": "2026-11-07T23:25:18Z",
+    "headRefName": "runner-macos",
+    "isDraft": false,
+    "mergedAt": "2026-11-07T23:25:18Z",
+    "number": 1898,
+    "state": "MERGED",
+    "title": "Community test runner: macOS support",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1898"
+   },
+   {
+    "closedAt": "2026-11-05T03:07:04Z",
+    "headRefName": "mep-route-tables-stick",
+    "isDraft": false,
+    "mergedAt": "2026-11-05T03:07:04Z",
+    "number": 1750,
+    "state": "MERGED",
+    "title": "SetMEPRoutingParameters: make route preference table changes stick",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1750"
+   },
+   {
+    "closedAt": "2026-11-03T21:39:45Z",
+    "headRefName": "mep-angles-to-add",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:39:45Z",
+    "number": 1749,
+    "state": "MERGED",
+    "title": "ModifyMEPPreferenceTables: add anglesToAdd; read whole-number angles",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1749"
+   },
+   {
+    "closedAt": "2026-11-03T21:39:33Z",
+    "headRefName": "mep-connection-style-order",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:39:33Z",
+    "number": 1742,
+    "state": "MERGED",
+    "title": "ModifyMEPRoutingElements: set the connection style before the flange size",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1742"
+   },
+   {
+    "closedAt": "2026-11-03T21:29:31Z",
+    "headRefName": "morph-hidden-layer",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:29:31Z",
+    "number": 1578,
+    "state": "MERGED",
+    "title": "CreateMorphs, ModifyMorphs: say when the morph's layer is hidden",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1578"
+   },
+   {
+    "closedAt": "2026-11-03T21:29:24Z",
+    "headRefName": "set-3d-axonometry",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:29:23Z",
+    "number": 1574,
+    "state": "MERGED",
+    "title": "Set3DProjectionSettings: set an axonometry as well as a perspective",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1574"
+   },
+   {
+    "closedAt": "2026-11-03T21:29:18Z",
+    "headRefName": "mep-route-insulation",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:29:18Z",
+    "number": 1573,
+    "state": "MERGED",
+    "title": "ModifyMEPRoutingElements: set the insulation of a route",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1573"
+   },
+   {
+    "author": {
+     "id": "MDQ6VXNlcjExMDI2NTQ2",
+     "is_bot": false,
+     "login": "parikshit99",
+     "name": "Parikshit Wadhwa"
+    },
+    "closedAt": "2026-11-29T21:48:27Z",
+    "headRefName": "ccr-9906b0c2-gvbac2-limits",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:48:27Z",
+    "number": 3173,
+    "state": "MERGED",
+    "title": "Limits: renovation filters, placing a DWG, DXF or PDF as a Drawing (replaces #2687)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3173",
+    "through": "parikshit99, replacing our #2687: our commit, carried on by a maintainer after a conflict"
+   }
+  ],
+  "open": [
+   {
+    "closedAt": null,
+    "headRefName": "delete-elements-hidden-by-renovation-filter",
+    "isDraft": true,
+    "mergedAt": null,
+    "number": 3312,
+    "state": "OPEN",
+    "title": "DeleteElements: delete elements the renovation filter hides",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3312"
+   },
+   {
+    "closedAt": null,
+    "headRefName": "view-custom-layers-script",
+    "isDraft": true,
+    "mergedAt": null,
+    "number": 3102,
+    "state": "OPEN",
+    "title": "Marketplace: Custom Layers for Views (macOS and English Archicad only)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3102"
+   }
+  ],
+  "closed": [
+   {
+    "closedAt": "2026-12-03T15:35:26Z",
+    "headRefName": "rebuild-mep-routes-keep-solid-links",
+    "isDraft": false,
+    "mergedAt": "2026-12-03T15:35:26Z",
+    "number": 3311,
+    "state": "MERGED",
+    "title": "RebuildMEPRoutingElements: keep the Solid Element Operation links",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3311"
+   },
+   {
+    "closedAt": "2026-12-03T00:30:55Z",
+    "headRefName": "mep-defaults-cablecarrier-flexible-segment",
+    "isDraft": false,
+    "mergedAt": "2026-12-03T00:30:55Z",
+    "number": 3292,
+    "state": "MERGED",
+    "title": "GetMEPToolDefaults, CreateMEPFlexibleSegments: no flexible segment default for cable carriers",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3292"
+   },
+   {
+    "closedAt": "2026-12-02T22:13:11Z",
+    "headRefName": "favorite-get-analytical-support",
+    "isDraft": false,
+    "mergedAt": "2026-12-02T22:13:11Z",
+    "number": 3291,
+    "state": "MERGED",
+    "title": "Favorites: don't end Archicad 29 on Analytical Support and Load Favorites",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3291"
+   },
+   {
+    "closedAt": "2026-11-29T21:14:33Z",
+    "headRefName": "details-of-mep-routes",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:14:33Z",
+    "number": 3170,
+    "state": "MERGED",
+    "title": "GetDetailsOfElements: details of MEP routes and their parts",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3170"
+   },
+   {
+    "closedAt": "2026-11-29T21:14:18Z",
+    "headRefName": "mep-routing-elements-drawn-ends",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:14:18Z",
+    "number": 3169,
+    "state": "MERGED",
+    "title": "GetMEPRoutingElements: the drawn ends of each rigid segment, elbow and transition",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3169"
+   },
+   {
+    "closedAt": "2026-11-29T21:14:04Z",
+    "headRefName": "create-sections-staggered-lines",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T21:14:04Z",
+    "number": 3168,
+    "state": "MERGED",
+    "title": "CreateSections: staggered section lines (mainCoordinates)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3168"
+   },
+   {
+    "closedAt": "2026-11-29T09:57:19Z",
+    "headRefName": "mep-circular-width-to-reference",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:57:19Z",
+    "number": 3158,
+    "state": "MERGED",
+    "title": "MEP routes: size circular segments by their table's rows, refuse sizes it lacks",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3158"
+   },
+   {
+    "closedAt": "2026-11-29T09:56:19Z",
+    "headRefName": "create-sections-from-any-window",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:56:19Z",
+    "number": 3157,
+    "state": "MERGED",
+    "title": "CreateSections: work from any window",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3157"
+   },
+   {
+    "closedAt": "2026-11-29T09:56:34Z",
+    "headRefName": "mep-3d-bounding-boxes",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:56:33Z",
+    "number": 3156,
+    "state": "MERGED",
+    "title": "Get3DBoundingBoxes: real 3D boxes for MEP routes and their parts",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3156"
+   },
+   {
+    "closedAt": "2026-11-29T09:57:03Z",
+    "headRefName": "mep-home-story-keep-positions",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:57:03Z",
+    "number": 3155,
+    "state": "MERGED",
+    "title": "MEP home story: keep the nodes in place; ModifyMEPRoutingElements floorIndex",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3155"
+   },
+   {
+    "closedAt": "2026-11-29T09:56:48Z",
+    "headRefName": "connect-mep-snap-end-nodes",
+    "isDraft": false,
+    "mergedAt": "2026-11-29T09:56:48Z",
+    "number": 3154,
+    "state": "MERGED",
+    "title": "ConnectMEPElements: merge routes whose ends differ only by read-back rounding",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3154"
+   },
+   {
+    "closedAt": "2026-11-28T10:02:35Z",
+    "headRefName": "solid-link-no-3d-message",
+    "isDraft": false,
+    "mergedAt": "2026-11-28T10:02:35Z",
+    "number": 3111,
+    "state": "MERGED",
+    "title": "CreateSolidElementLinks: say why a routing segment is refused, and that routes link",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3111"
+   },
+   {
+    "closedAt": "2026-11-25T20:44:53Z",
+    "headRefName": "modify-sections-limited-move",
+    "isDraft": false,
+    "mergedAt": "2026-11-25T20:44:53Z",
+    "number": 3068,
+    "state": "MERGED",
+    "title": "ModifySections: move a Limited section's line on Archicad 29 (write its depth line with it)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3068"
+   },
+   {
+    "closedAt": "2026-11-25T20:44:59Z",
+    "headRefName": "story-visibility-masks",
+    "isDraft": false,
+    "mergedAt": "2026-11-25T20:44:59Z",
+    "number": 3067,
+    "state": "MERGED",
+    "title": "Story visibility: write every field of it (walls, beams, columns, slabs, morphs, curtain walls, railings); CreateMorphs and CreateWalls keep it",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3067"
+   },
+   {
+    "closedAt": "2026-11-25T20:44:47Z",
+    "headRefName": "view-settings-custom-layers",
+    "isDraft": false,
+    "mergedAt": "2026-11-25T20:44:47Z",
+    "number": 3066,
+    "state": "MERGED",
+    "title": "GetViewSettings: return a view's own (custom) layer states; SetViewSettings refuses what Archicad doesn't write",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3066"
+   },
+   {
+    "closedAt": "2026-11-21T05:20:17Z",
+    "headRefName": "modify-embedded-library-part-through-temporary-copy",
+    "isDraft": false,
+    "mergedAt": "2026-11-21T05:20:17Z",
+    "number": 2817,
+    "state": "MERGED",
+    "title": "Modify a part of the embedded library in a temporary copy (SetLibraryPartScripts and the other Set commands)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2817"
+   },
+   {
+    "closedAt": "2026-11-21T05:20:11Z",
+    "headRefName": "delete-elements-in-their-own-database",
+    "isDraft": false,
+    "mergedAt": "2026-11-21T05:20:11Z",
+    "number": 2815,
+    "state": "MERGED",
+    "title": "DeleteElements: delete each element in the database that contains it",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2815"
+   },
+   {
+    "closedAt": "2026-11-13T20:59:30Z",
+    "headRefName": "modify-embedded-library-part-through-temporary-copy",
+    "isDraft": false,
+    "mergedAt": null,
+    "number": 2784,
+    "state": "CLOSED",
+    "title": "Modify a part of the embedded library in a temporary copy (SetLibraryPartScripts and the other Set commands)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2784"
+   },
+   {
+    "closedAt": "2026-11-12T05:38:29Z",
+    "headRefName": "check-element-id-mep-routes",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T05:38:29Z",
+    "number": 2761,
+    "state": "MERGED",
+    "title": "Check that SetDetailsOfElements sets the element ID of MEP routes",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2761"
+   },
+   {
+    "closedAt": "2026-11-12T05:38:32Z",
+    "headRefName": "about-dialog-build-commit",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T05:38:32Z",
+    "number": 2726,
+    "state": "MERGED",
+    "title": "About dialog: show the commit the add-on was built from",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2726"
+   },
+   {
+    "closedAt": "2026-11-12T00:10:57Z",
+    "headRefName": "save-project-error-messages",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:10:57Z",
+    "number": 2711,
+    "state": "MERGED",
+    "title": "SaveProject: name the error of a failed save",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2711"
+   },
+   {
+    "closedAt": "2026-11-12T00:10:50Z",
+    "headRefName": "rebuild-mep-routing-elements",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:10:50Z",
+    "number": 2710,
+    "state": "MERGED",
+    "title": "Add RebuildMEPRoutingElements: add or remove route nodes, purge, reset custom segments",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2710"
+   },
+   {
+    "closedAt": "2026-11-12T00:10:45Z",
+    "headRefName": "mep-terminal-and-valve-size",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:10:45Z",
+    "number": 2709,
+    "state": "MERGED",
+    "title": "MEP: set port width/height and element size (AC30)",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2709"
+   },
+   {
+    "closedAt": "2026-11-29T21:41:21Z",
+    "headRefName": "limits-renovation-filters-external-drawings",
+    "isDraft": false,
+    "mergedAt": null,
+    "number": 2687,
+    "state": "CLOSED",
+    "title": "Limits: renovation filters, placing a DWG, DXF or PDF as a Drawing",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2687"
+   },
+   {
+    "closedAt": "2026-11-12T00:07:03Z",
+    "headRefName": "runner-track-partly-refused-creates",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:07:03Z",
+    "number": 2649,
+    "state": "MERGED",
+    "title": "Test runner: delete the elements of a create step with an error item",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2649"
+   },
+   {
+    "closedAt": "2026-11-12T00:05:53Z",
+    "headRefName": "3d-cut-planes",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:05:53Z",
+    "number": 2618,
+    "state": "MERGED",
+    "title": "Set3DCutPlanes: Archicad's plane equation, planes in force, cut face pen and surface",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2618"
+   },
+   {
+    "closedAt": "2026-11-12T00:05:36Z",
+    "headRefName": "tool-default-property-exceptions",
+    "isDraft": false,
+    "mergedAt": "2026-11-12T00:05:36Z",
+    "number": 2615,
+    "state": "MERGED",
+    "title": "Tool default property reads: catch Archicad's exceptions",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/2615"
+   },
+   {
+    "closedAt": "2026-11-07T23:25:18Z",
+    "headRefName": "runner-macos",
+    "isDraft": false,
+    "mergedAt": "2026-11-07T23:25:18Z",
+    "number": 1898,
+    "state": "MERGED",
+    "title": "Community test runner: macOS support",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1898"
+   },
+   {
+    "closedAt": "2026-11-05T03:07:04Z",
+    "headRefName": "mep-route-tables-stick",
+    "isDraft": false,
+    "mergedAt": "2026-11-05T03:07:04Z",
+    "number": 1750,
+    "state": "MERGED",
+    "title": "SetMEPRoutingParameters: make route preference table changes stick",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1750"
+   },
+   {
+    "closedAt": "2026-11-03T21:39:45Z",
+    "headRefName": "mep-angles-to-add",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:39:45Z",
+    "number": 1749,
+    "state": "MERGED",
+    "title": "ModifyMEPPreferenceTables: add anglesToAdd; read whole-number angles",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1749"
+   },
+   {
+    "closedAt": "2026-11-03T21:39:33Z",
+    "headRefName": "mep-connection-style-order",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:39:33Z",
+    "number": 1742,
+    "state": "MERGED",
+    "title": "ModifyMEPRoutingElements: set the connection style before the flange size",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1742"
+   },
+   {
+    "closedAt": "2026-11-03T21:29:31Z",
+    "headRefName": "morph-hidden-layer",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:29:31Z",
+    "number": 1578,
+    "state": "MERGED",
+    "title": "CreateMorphs, ModifyMorphs: say when the morph's layer is hidden",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1578"
+   },
+   {
+    "closedAt": "2026-11-03T21:29:24Z",
+    "headRefName": "set-3d-axonometry",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:29:23Z",
+    "number": 1574,
+    "state": "MERGED",
+    "title": "Set3DProjectionSettings: set an axonometry as well as a perspective",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1574"
+   },
+   {
+    "closedAt": "2026-11-03T21:29:18Z",
+    "headRefName": "mep-route-insulation",
+    "isDraft": false,
+    "mergedAt": "2026-11-03T21:29:18Z",
+    "number": 1573,
+    "state": "MERGED",
+    "title": "ModifyMEPRoutingElements: set the insulation of a route",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/1573"
+   }
+  ]
+ },
+ "issues": [
+  {
+   "number": 3746,
+   "title": "GetUnusedAttributes lists a layer as unused when only a MEP (Pipe) Favorite uses it",
+   "state": "OPEN",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3746",
+   "closedAt": null,
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3747,
+      "merged": false
+     }
+    ]
+   }
+  },
+  {
+   "number": 3310,
+   "title": "DeleteElements fails on elements the window's renovation filter hides",
+   "state": "OPEN",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3310",
+   "closedAt": null,
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3312,
+      "merged": false
+     }
+    ]
+   }
+  },
+  {
+   "number": 3309,
+   "title": "RebuildMEPRoutingElements drops the Solid Element Operation links of the route and its parts",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3309",
+   "closedAt": "2026-12-03T15:35:28Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3311,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 3290,
+   "title": "GetMEPToolDefaults ends Archicad for the CableCarrier domain (no flexible segment default)",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3290",
+   "closedAt": "2026-12-03T00:31:02Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3292,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 3289,
+   "title": "GetFavoriteDetails and the other Favorite reads end Archicad 29 on Analytical Support and Load Favorites",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3289",
+   "closedAt": "2026-12-02T22:13:14Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3291,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 3159,
+   "title": "CopyElementsToDatabase fails on a section whose window has never been opened",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3159",
+   "closedAt": "2026-11-29T09:57:36Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3160,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 3065,
+   "title": "SetViewSettings: a view's own (custom) layer states can't be written through ChangeNavigatorView",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3065",
+   "closedAt": "2026-11-25T20:44:48Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3066,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2897,
+   "title": "ModifyRoofs: adding a hole to a multi-plane roof crashes Archicad 29 on macOS (BMReallocPtr in ResizeRoofPivotPolygonData)",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2897",
+   "closedAt": "2026-11-22T10:38:23Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2898,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2818,
+   "title": "ModifySlabs: a polygonOutline with many more points than the current outline fails",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2818",
+   "closedAt": "2026-11-15T13:44:59Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2819,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2762,
+   "title": "Archicad 29: lines, arcs, circles, polylines, splines and hotspots refuse an Element ID since #2473, so two 2D checks stop at their first step",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2762",
+   "closedAt": "2026-11-12T00:16:04Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2763,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2688,
+   "title": "PhotoRender: a missing output folder fails after rendering and leaves a Picture tab current, which breaks later calls",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2688",
+   "closedAt": "2026-11-12T00:10:13Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2694,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2643,
+   "title": "GetMainGroups answers APIERR_BADID for every group on Archicad 29",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2643",
+   "closedAt": "2026-11-12T00:07:21Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2653,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2641,
+   "title": "GetFavoriteSettings always answers \"folder\": [] on Archicad 29",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2641",
+   "closedAt": "2026-11-12T00:07:10Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2650,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2638,
+   "title": "ModifyCurtainWallFrames changes nothing on Archicad 29 (\"accepted the change but did not apply it\")",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2638",
+   "closedAt": "2026-11-12T00:07:27Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2654,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2635,
+   "title": "GetElementAtCoordinate without z misses a slab whose top is above the story level",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2635",
+   "closedAt": "2026-11-12T00:06:59Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2648,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2627,
+   "title": "CreateLayoutSubset creates the subset but always answers \"could not resolve its navigator item id\"",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2627",
+   "closedAt": "2026-11-12T00:06:06Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2636,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2624,
+   "title": "MEP reads return mepSystemId as {\"attributeId\": {\"guid\"}}, which their schema doesn't allow and Modify refuses",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2624",
+   "closedAt": "2026-11-12T00:06:12Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2637,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2622,
+   "title": "CreateLibraryParts and CreateLibraryPartFromElements fail with General GDL Object as the parent (Archicad 29)",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2622",
+   "closedAt": "2026-11-12T00:06:23Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2640,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2621,
+   "title": "DeleteDesignOptions on an option that holds elements opens a modal dialog and blocks the JSON API",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2621",
+   "closedAt": "2026-11-12T00:06:01Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2625,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 2614,
+   "title": "Set3DFilterAndCutSettings hides all MEP routes in 3D, even when nothing changes",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2614",
+   "closedAt": "2026-11-12T00:05:43Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2616,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 1895,
+   "title": "CreateDoors with libraryPartName: parameters unreadable, and the Door tool defaults stay broken",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/1895",
+   "closedAt": "2026-11-05T11:15:31Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 1899,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 1746,
+   "title": "Fields with a $ref schema aren't validated: a wrapped preference table guid is ignored with success",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/1746",
+   "closedAt": "2026-11-04T06:02:15Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 1747,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 1740,
+   "title": "SetMEPPreferenceTableRows, AddMEPPreferenceTableRows: branch row values land on the first row with the same reference ids, ignoring branchAxisAngle",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/1740",
+   "closedAt": "2026-11-03T21:39:28Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 1741,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 1718,
+   "title": "ModifyMEPRoutingElements, CreateMEPRoutingElements: an unresolved mepSystemId answers success and clears the route's MEP system",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/1718",
+   "closedAt": "2026-11-04T05:02:34Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 1719,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 1704,
+   "title": "GetAllFavorites crashes Archicad 29 on analytical support favorites",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/1704",
+   "closedAt": "2026-10-31T19:10:22Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 1705,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 1672,
+   "title": "GetDetailsOfElements: surface overrides of Roofs, Shells, Beams and Columns",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/1672",
+   "closedAt": "2026-11-02T06:57:33Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 1673,
+      "merged": true
+     }
+    ]
+   }
+  },
+  {
+   "number": 846,
+   "title": "Wish: delete/rename design options, sets and combinations; get/set a view's combination",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/846",
+   "closedAt": "2026-10-15T14:48:52Z",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 847,
+      "merged": true
+     }
+    ]
+   }
+  }
+ ],
+ "waiting_states": {
+  "i3746": {
+   "number": 3746,
+   "title": "GetUnusedAttributes lists a layer as unused when only a MEP (Pipe) Favorite uses it",
+   "state": "OPEN",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3746",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3747,
+      "merged": false,
+      "state": "OPEN",
+      "isDraft": false
+     }
+    ]
+   }
+  },
+  "i3310": {
+   "number": 3310,
+   "title": "DeleteElements fails on elements the window's renovation filter hides",
+   "state": "OPEN",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/3310",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3312,
+      "merged": false,
+      "state": "OPEN",
+      "isDraft": true
+     }
+    ]
+   }
+  },
+  "i2614": {
+   "number": 2614,
+   "title": "Set3DFilterAndCutSettings hides all MEP routes in 3D, even when nothing changes",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2614",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 2616,
+      "merged": true,
+      "state": "MERGED",
+      "isDraft": false
+     }
+    ]
+   }
+  },
+  "i2433": {
+   "number": 2433,
+   "title": "Write surface overrides and custom edge surfaces on roofs and shells",
+   "state": "CLOSED",
+   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/issues/2433",
+   "closedByPullRequestsReferences": {
+    "nodes": [
+     {
+      "number": 3112,
+      "merged": true,
+      "state": "MERGED",
+      "isDraft": false
+     }
+    ]
+   }
+  }
+ },
+ "stable_commits": [
+  {
+   "sha": "7a76126a9",
+   "date": "2026-12-07",
+   "subject": "DeleteElements: put the front window's renovation filter back too"
+  },
+  {
+   "sha": "115fe6c3c",
+   "date": "2026-12-03",
+   "subject": "DeleteElements check: delete from the 3D window too"
+  },
+  {
+   "sha": "ebe5f7ca1",
+   "date": "2026-12-03",
+   "subject": "Favorites-from-MEP check: list with GetAllFavorites"
+  },
+  {
+   "sha": "dfebde2d4",
+   "date": "2026-12-03",
+   "subject": "Create/UpdateFavoritesFromElements: take MEP elements"
+  },
+  {
+   "sha": "d10a7988d",
+   "date": "2026-12-03",
+   "subject": "DeleteElements: switch the filter of the element's own database"
+  },
+  {
+   "sha": "555686b29",
+   "date": "2026-12-03",
+   "subject": "RebuildMEPRoutingElements check: cite #3309"
+  },
+  {
+   "sha": "a003bf952",
+   "date": "2026-12-03",
+   "subject": "DeleteElements: cite #3310; add its check"
+  },
+  {
+   "sha": "0eba882f7",
+   "date": "2026-12-03",
+   "subject": "DeleteElements: delete elements the renovation filter hides"
+  },
+  {
+   "sha": "0df87886f",
+   "date": "2026-12-03",
+   "subject": "RebuildMEPRoutingElements: keep the route's Solid Element links"
+  },
+  {
+   "sha": "1834d01f1",
+   "date": "2026-12-02",
+   "subject": "Favorites: refuse Analytical Loads too before ACAPI_Favorite_Get"
+  },
+  {
+   "sha": "ee63c2752",
+   "date": "2026-12-02",
+   "subject": "MEP: never ask for a cable carrier flexible segment default"
+  },
+  {
+   "sha": "6ecde4740",
+   "date": "2026-12-02",
+   "subject": "Check: reading every template Favorite leaves Archicad alive"
+  },
+  {
+   "sha": "846c14502",
+   "date": "2026-12-02",
+   "subject": "Favorites: refuse Analytical Supports before ACAPI_Favorite_Get"
+  },
+  {
+   "sha": "a8c332a53",
+   "date": "2026-11-29",
+   "subject": "CreateSections: refuse a staggered line with an odd number of points"
+  },
+  {
+   "sha": "55f1aa92a",
+   "date": "2026-11-29",
+   "subject": "CreateSections: check and example for staggered section lines"
+  },
+  {
+   "sha": "ef0bb447d",
+   "date": "2026-11-29",
+   "subject": "CreateSections: staggered section lines from mainCoordinates"
+  },
+  {
+   "sha": "f46ef4611",
+   "date": "2026-11-29",
+   "subject": "GetDetailsOfElements: read MEP routes, their segments, nodes and parts"
+  },
+  {
+   "sha": "2aee5170a",
+   "date": "2026-11-29",
+   "subject": "GetMEPRoutingElements: give each route part the centres of its ends"
+  },
+  {
+   "sha": "ea2eab468",
+   "date": "2026-11-29",
+   "subject": "GetMEPRoutingElements: build route, segment and node in functions"
+  },
+  {
+   "sha": "02374fee4",
+   "date": "2026-11-29",
+   "subject": "MEP routes: describe floorIndex; Grasshopper FloorIndices input"
+  },
+  {
+   "sha": "fcf1ef6ed",
+   "date": "2026-11-29",
+   "subject": "ConnectMEPElements: revert the snap when the connection fails"
+  },
+  {
+   "sha": "b526be613",
+   "date": "2026-11-29",
+   "subject": "MEP routes: refuse a circular reference id its table has no row for"
+  },
+  {
+   "sha": "c9148838a",
+   "date": "2026-11-29",
+   "subject": "MEP routes: size a circular segment's width by its table's row"
+  },
+  {
+   "sha": "4bd9c9f67",
+   "date": "2026-11-29",
+   "subject": "Connect check: read the merged route's last node by index"
+  },
+  {
+   "sha": "bfefa6fa2",
+   "date": "2026-11-29",
+   "subject": "Get3DBoundingBoxes: find a route's parts through the MEP API"
+  },
+  {
+   "sha": "716c6457e",
+   "date": "2026-11-28",
+   "subject": "CreateSections: create from any window"
+  },
+  {
+   "sha": "0dbd6eaa1",
+   "date": "2026-11-28",
+   "subject": "Get3DBoundingBoxes: MEP elements from their 3D bodies"
+  },
+  {
+   "sha": "3c3f0f613",
+   "date": "2026-11-28",
+   "subject": "ConnectMEPElements: snap a route end a rounding error away first"
+  },
+  {
+   "sha": "bb41f48a4",
+   "date": "2026-11-28",
+   "subject": "MEP routes: set the home story keeping the nodes in place"
+  },
+  {
+   "sha": "77e4080b3",
+   "date": "2026-11-25",
+   "subject": "Merge pull request #3059 from ENZYME-APD/claude/issue-3054-part5-element-field-refusals"
+  },
+  {
+   "sha": "c32ee07a6",
+   "date": "2026-11-21",
+   "subject": "Merge pull request #2924 from aziznacer3d-create/feature/element-fields-more-types"
+  },
+  {
+   "sha": "a5e9e7e7a",
+   "date": "2026-11-21",
+   "subject": "Merge pull request #2900 from aziznacer3d-create/element-fields-commands"
+  },
+  {
+   "sha": "c7631c52f",
+   "date": "2026-11-25",
+   "subject": "ModifySections: write a Limited marker's depth line with its main line"
+  },
+  {
+   "sha": "34b12e863",
+   "date": "2026-11-25",
+   "subject": "CreateWalls: keep the visibility given"
+  },
+  {
+   "sha": "276dc5784",
+   "date": "2026-11-25",
+   "subject": "Story visibility check: a wall too"
+  },
+  {
+   "sha": "cb3662f61",
+   "date": "2026-11-25",
+   "subject": "ModifyWalls: the visibility description says what Archicad 29 keeps"
+  },
+  {
+   "sha": "785c1e858",
+   "date": "2026-11-22",
+   "subject": "Merge PR #2838 (ModifySections section line and depth) at 77eb3e34d"
+  },
+  {
+   "sha": "8490b22b4",
+   "date": "2026-11-25",
+   "subject": "CreateMorphs: keep the showContour and showFill given"
+  },
+  {
+   "sha": "9f08f51f1",
+   "date": "2026-11-25",
+   "subject": "Story visibility: mark every field of it in the element mask"
+  },
+  {
+   "sha": "238f460db",
+   "date": "2026-11-25",
+   "subject": "GetViewSettings: return a view's own (custom) layer states"
+  },
+  {
+   "sha": "2d0e00251",
+   "date": "2026-11-25",
+   "subject": "Revert \"Get/SetViewSettings: read and write a view's own (custom) layer states\""
+  },
+  {
+   "sha": "711e39848",
+   "date": "2026-11-19",
+   "subject": "ModifyMorphs: fail when Archicad keeps the old story visibility"
+  },
+  {
+   "sha": "25fa19fb7",
+   "date": "2026-11-25",
+   "subject": "Get/SetViewSettings: read and write a view's own (custom) layer states"
+  },
+  {
+   "sha": "f8d692fb1",
+   "date": "2026-11-10",
+   "subject": "Fix SetGraphicOverrideRuleGroupOrder with built-in groups and ActivateLayerCombination with a guid of another type"
+  },
+  {
+   "sha": "29ad02c0c",
+   "date": "2026-11-13",
+   "subject": "DeleteElements: delete each element in the database that contains it"
+  },
+  {
+   "sha": "42275550f",
+   "date": "2026-11-12",
+   "subject": "Modify a part of the embedded library in a temporary copy"
+  }
+ ],
+ "next_commits": [
+  {
+   "sha": "c13a6d7eb",
+   "date": "2026-12-07",
+   "subject": "GetCollisions check: from the plan under a hiding filter, a Layout, 3D"
+  },
+  {
+   "sha": "f1be669e0",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: don't change the plan's filter with a Layout in front"
+  },
+  {
+   "sha": "8fcf7458d",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: leave the window's filter alone when it already shows all"
+  },
+  {
+   "sha": "f6d02f4f5",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: use the project's first filter that shows every element"
+  },
+  {
+   "sha": "cdd705b25",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: give the same answer from any window"
+  }
+ ],
+ "carried_files": [
+  "archicad-addon/Sources/AddOnMain.cpp",
+  "archicad-addon/Sources/CommandBase.hpp",
+  "archicad-addon/Sources/ElementCommands.cpp",
+  "archicad-addon/Sources/FavoritesCommands.cpp",
+  "archicad-addon/Sources/MEPCommands.cpp",
+  "archicad-addon/Sources/MEPCommands.hpp",
+  "archicad-addon/Sources/NavigatorCommands.cpp",
+  "archicad-addon/Test/checks/create_favorites_from_mep_routes.json",
+  "archicad-addon/Test/checks/delete_elements_hidden_by_renovation_filter.json"
+ ],
+ "next_files": [
+  "archicad-addon/Sources/AddOnMain.cpp",
+  "archicad-addon/Sources/ElementCommands.cpp",
+  "archicad-addon/Test/checks/get_collisions_from_any_window.json"
+ ],
+ "curated": {
+  "_about": "Hand-kept facts that build.py can't read from git or GitHub: the theme of each merged PR, what each carried change is for, and the upstream issues we wait on. Everything else (PR and issue states, dates, commits) build.py reads live.",
+  "themes": [
+   {
+    "name": "MEP routes and parts",
+    "prs": [
+     3311,
+     3292,
+     3170,
+     3169,
+     3158,
+     3156,
+     3155,
+     3154,
+     3111,
+     2710,
+     2709,
+     1750,
+     1749,
+     1742,
+     1573
+    ]
+   },
+   {
+    "name": "Sections",
+    "prs": [
+     3168,
+     3157,
+     3068
+    ]
+   },
+   {
+    "name": "Views, 3D and layers",
+    "prs": [
+     3066,
+     2618,
+     1574
+    ]
+   },
+   {
+    "name": "Element writes, delete and visibility",
+    "prs": [
+     3067,
+     2815,
+     1578
+    ]
+   },
+   {
+    "name": "Favorites and tool defaults",
+    "prs": [
+     3291,
+     2615
+    ]
+   },
+   {
+    "name": "Library parts",
+    "prs": [
+     2817
+    ]
+   },
+   {
+    "name": "Project and add-on",
+    "prs": [
+     2711,
+     2726
+    ]
+   },
+   {
+    "name": "Test runner and checks",
+    "prs": [
+     2761,
+     2649,
+     1898
+    ]
+   },
+   {
+    "name": "Docs",
+    "prs": [
+     3173
+    ]
+   }
+  ],
+  "accepted_through_others": [
+   {
+    "number": 3173,
+    "replaces": 2687,
+    "note": "our commit, carried on by a maintainer after a conflict"
+   }
+  ],
+  "superseded": {
+   "2784": "continued in #2817",
+   "2687": "continued in #3173"
+  },
+  "carried": [
+   {
+    "layer": "ben/stable",
+    "item": "DeleteElements deletes elements the renovation filter hides",
+    "why": "Archicad silently keeps an element the window's renovation filter hides (a New element on an existing-state plan), so deletes failed until an agent switched the plan's filter by hand.",
+    "branch": "delete-elements-hidden-by-renovation-filter",
+    "pr": 3312,
+    "issue": 3310,
+    "issue_file": "64",
+    "commits": [
+     "0eba882f7",
+     "a003bf952",
+     "d10a7988d",
+     "115fe6c3c",
+     "7a76126a9"
+    ],
+    "upstream": {
+     "number": 3312,
+     "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3312",
+     "isDraft": true,
+     "state": "OPEN",
+     "mergedAt": null
+    }
+   },
+   {
+    "layer": "ben/stable",
+    "item": "Create and UpdateFavoritesFromElements take MEP elements",
+    "why": "Favorites of pipes, ducts and other MEP parts couldn't be made through the API, so agents exported the Favorites XML, edited it and imported it.",
+    "branch": "favorites-from-mep-elements",
+    "pr": null,
+    "issue": null,
+    "issue_file": "68",
+    "commits": [
+     "dfebde2d4",
+     "ebe5f7ca1"
+    ],
+    "upstream": null
+   },
+   {
+    "layer": "ben/next",
+    "item": "GetCollisions gives the 3D window's answer from any window",
+    "why": "From a plan whose renovation filter hides either element, or from a Layout, joined walls read as colliding. The clash check ran only with the 3D window in front and stopped three times on 7 Dec.",
+    "branch": "collisions-from-any-window",
+    "pr": null,
+    "issue": null,
+    "issue_file": "84 (and 65)",
+    "commits": [
+     "cdd705b25",
+     "f6d02f4f5",
+     "8fcf7458d",
+     "f1be669e0",
+     "c13a6d7eb"
+    ],
+    "upstream": null
+   }
+  ],
+  "waiting": [
+   {
+    "issue": 3746,
+    "what": "GetUnusedAttributes lists a layer as unused when only an MEP Favorite uses it",
+    "note": "Upstream's bot has a fix open as #3747. Until then, check ExportFavorites before deleting a layer.",
+    "issue_file": "62"
+   },
+   {
+    "issue": 3310,
+    "what": "DeleteElements fails on elements the renovation filter hides",
+    "note": "Our draft #3312 fixes it; it is in ben/stable already.",
+    "issue_file": "64"
+   },
+   {
+    "issue": 2614,
+    "what": "Set3DFilterAndCutSettings hides every MEP route in 3D",
+    "note": "Closed upstream by #2616, but it still reproduces on our bench. Workaround: open a saved 3D view instead.",
+    "issue_file": "17",
+    "still_fails": true
+   },
+   {
+    "issue": 2433,
+    "what": "Writing a Shell's custom edge surfaces",
+    "note": "Closed upstream by #3112, but the edgeMaterials write still stores nothing (29.2.1 and 30.0.0). Next: a GUI read-back test, then post on #2433.",
+    "issue_file": "06",
+    "still_fails": true
+   }
+  ]
+ },
+ "problems": [],
+ "merged_numbers": [
+  1573,
+  1574,
+  1578,
+  1742,
+  1749,
+  1750,
+  1898,
+  2615,
+  2618,
+  2649,
+  2709,
+  2710,
+  2711,
+  2726,
+  2761,
+  2815,
+  2817,
+  3066,
+  3067,
+  3068,
+  3111,
+  3154,
+  3155,
+  3156,
+  3157,
+  3158,
+  3168,
+  3169,
+  3170,
+  3291,
+  3292,
+  3311
+ ]
+}
