@@ -66,7 +66,7 @@ code{font-size:14px;overflow-wrap:anywhere}
   <div class="top">
     <div>
       <h1>Archicad 30 migration: four tickets done, a fifth waiting on Archicad 29</h1>
-      <p class="lede">Of ticket 77's twelve, 78, 89 and 84 are done and 79 is mostly done. Ticket 83's fix passes everything on Archicad 30 so far; the full suite is running there now. It still needs testing on Archicad 29, which Bedroom has asked me not to touch while your model is open.</p>
+      <p class="lede">Of ticket 77's twelve, 78, 89 and 84 are done and 79 is mostly done. Ticket 83's fix passes the full suite on Archicad 30 and is now 30's last good build. Archicad 29 is back on its last tested build (f1be669e0) so Master Bedroom Only only ever meets tested code; ticket 83 reaches 29 in an install window agreed with Bedroom.</p>
       <div class="figs">
         <div><div class="fig-n">2</div><div class="fig-l">fixes built tonight (84, 83)</div></div>
         <div><div class="fig-n">#3750</div><div class="fig-l">upstream draft PR opened</div></div>
@@ -108,8 +108,8 @@ code{font-size:14px;overflow-wrap:anywhere}
     <p>Before the fix, from a Section, Elevation or Layout, on both versions: CreateMorphs failed, and six MEP creates said "success" but put the element in that drawing's own database. Both Archicads then crashed on the stray route.</p>
     <ul>
       <li>Fix: wrap those creates in upstream's floor-plan database guard (moved to <code>CommandBase.hpp</code>, renamed <code>ModelDatabaseScope</code>). Based on upstream main, not stacked.</li>
-      <li>On <code>ben/next</code> 373122213 and installed on both versions; <code>ben/stable</code> not moved yet.</li>
-      <li>Archicad 30: <span class="ok">60/60</span> and the new check passes; full suite <span class="wait">running</span>.</li>
+      <li>On <code>ben/next</code> 373122213, installed on Archicad 30 only (29 put back on f1be669e0); <code>ben/stable</code> not moved yet.</li>
+      <li>Archicad 30: <span class="ok">60/60</span> and the new check passes; full suite <span class="ok">23/26, as before</span>; backed up as 30's last good.</li>
       <li>Archicad 29: <span class="wait">waiting</span> for Master Bedroom Only to close.</li>
     </ul>
   </div>
@@ -138,7 +138,7 @@ code{font-size:14px;overflow-wrap:anywhere}
     <tbody>
       <tr><td class="n">7a76126a9</td><td>2.2.0 + DeleteElements under filter + Favorites from MEP</td><td>last good until tonight</td><td>last good until tonight</td></tr>
       <tr><td class="n">c13a6d7eb</td><td>+ GetCollisions from any window (84)</td><td class="ok">suite clean, 22/22 (as f1be669e0)</td><td class="ok">suite clean, 22/22</td></tr>
-      <tr><td class="n">373122213</td><td>+ creates from any window (83)</td><td class="wait">installed, untested</td><td class="wait">60/60, check passes, suite running</td></tr>
+      <tr><td class="n">373122213</td><td>+ creates from any window (83)</td><td class="wait">not installed: 29 kept on f1be669e0</td><td class="ok">suite clean, 23/26; last good</td></tr>
     </tbody>
   </table></div>
 </div></div>
