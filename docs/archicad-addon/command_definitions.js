@@ -8194,7 +8194,7 @@ var gCommands = [{
             },{
                 "name": "GetCollisions",
                 "version": "1.2.2",
-                "description": "Detect collisions between the given two groups of elements.",
+                "description": "Detect collisions between the given two groups of elements. The answer is the same from any window: it is computed in the floor plan under the first renovation filter of the project that shows every given element (with wall joins and priority-based cuts, which Archicad leaves out on a Layout and under a filter that hides one of the elements), and every window keeps its renovation filter. With a Layout, Worksheet or Detail in front, or a section, elevation or 3D document that is not Auto-rebuild Model, the plan's filter can't be changed (Archicad opens a modal warning), so the answer is the plan's under its own filter, and the command fails when that filter hides one of the elements.",
                 "inputScheme": {
         "type": "object",
         "properties": {
@@ -8832,7 +8832,7 @@ var gCommands = [{
             },{
                 "name": "DeleteElements",
                 "version": "1.2.1",
-                "description": "Deletes elements, each in the database that contains it (the floor plan, a section, a worksheet, a layout, ...), whichever window is the current one; the current window stays. The zones of the call are deleted before all the other elements, so an automatic zone deleted together with its bounding walls is gone before its boundary is; deleting the boundary of an automatic zone without the zone itself can open Archicad's modal 'No closed polygon found' dialog, which blocks the command until someone clicks it in Archicad. Returns an execution result for each input element: an element that could not be deleted (for example because its layer is locked) or a guid that is not in the project gets a failed execution result instead of being skipped silently, and does not stop the other elements from being deleted. With dryRun true nothing is deleted and no undo step is created: the response has dryRun set to true, and each element that passes the checks made before deleting gets wouldDelete, so a script can preview a deletion before making it.",
+                "description": "Deletes elements, each in the database that contains it (the floor plan, a section, a worksheet, a layout, ...), whichever window is the current one; the current window stays. An element the renovation filter of the current window hides (a New element on an existing-state plan), which Archicad would silently keep, is deleted under another of the project's renovation filters that shows it, and the window gets its own filter back; with none that shows it, or in a section, elevation or 3D document that does not rebuild itself, it gets a failed execution result that says so. The zones of the call are deleted before all the other elements, so an automatic zone deleted together with its bounding walls is gone before its boundary is; deleting the boundary of an automatic zone without the zone itself can open Archicad's modal 'No closed polygon found' dialog, which blocks the command until someone clicks it in Archicad. Returns an execution result for each input element: an element that could not be deleted (for example because its layer is locked) or a guid that is not in the project gets a failed execution result instead of being skipped silently, and does not stop the other elements from being deleted. With dryRun true nothing is deleted and no undo step is created: the response has dryRun set to true, and each element that passes the checks made before deleting gets wouldDelete, so a script can preview a deletion before making it.",
                 "inputScheme": {
         "type": "object",
         "properties": {
@@ -19528,7 +19528,7 @@ var gCommands = [{
             },{
                 "name": "CreateFavoritesFromElements",
                 "version": "1.1.2",
-                "description": "Create favorites from the given elements.",
+                "description": "Create favorites from the given elements. From Archicad 29 also from MEP elements (routes, terminals, accessories, equipment, fittings, flexible segments, branches and take-offs), with the settings Pick Up Parameters takes from them; for those the folder must exist.",
                 "inputScheme": {
         "type": "object",
         "properties": {
@@ -19717,7 +19717,7 @@ var gCommands = [{
             },{
                 "name": "UpdateFavoritesFromElements",
                 "version": "1.5.4",
-                "description": "Update existing favorites from the given elements.",
+                "description": "Update existing favorites from the given elements. From Archicad 29 also from MEP elements, as CreateFavoritesFromElements.",
                 "inputScheme": {
         "type": "object",
         "properties": {
