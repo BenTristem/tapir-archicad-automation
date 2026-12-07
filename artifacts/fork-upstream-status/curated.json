@@ -1,27 +1,96 @@
 {
   "_about": "Hand-kept facts that build.py can't read from git or GitHub: the theme of each merged PR, what each carried change is for, and the upstream issues we wait on. Everything else (PR and issue states, dates, commits) build.py reads live.",
-
   "themes": [
-    {"name": "MEP routes and parts", "prs": [3311, 3292, 3170, 3169, 3158, 3156, 3155, 3154, 3111, 2710, 2709, 1750, 1749, 1742, 1573]},
-    {"name": "Sections", "prs": [3168, 3157, 3068]},
-    {"name": "Views, 3D and layers", "prs": [3066, 2618, 1574]},
-    {"name": "Element writes, delete and visibility", "prs": [3067, 2815, 1578]},
-    {"name": "Favorites and tool defaults", "prs": [3291, 2615]},
-    {"name": "Library parts", "prs": [2817]},
-    {"name": "Project and add-on", "prs": [2711, 2726]},
-    {"name": "Test runner and checks", "prs": [2761, 2649, 1898]},
-    {"name": "Docs", "prs": [3173]}
+    {
+      "name": "MEP routes and parts",
+      "prs": [
+        3311,
+        3292,
+        3170,
+        3169,
+        3158,
+        3156,
+        3155,
+        3154,
+        3111,
+        2710,
+        2709,
+        1750,
+        1749,
+        1742,
+        1573
+      ]
+    },
+    {
+      "name": "Sections",
+      "prs": [
+        3168,
+        3157,
+        3068
+      ]
+    },
+    {
+      "name": "Views, 3D and layers",
+      "prs": [
+        3066,
+        2618,
+        1574
+      ]
+    },
+    {
+      "name": "Element writes, delete and visibility",
+      "prs": [
+        3067,
+        2815,
+        1578
+      ]
+    },
+    {
+      "name": "Favorites and tool defaults",
+      "prs": [
+        3291,
+        2615
+      ]
+    },
+    {
+      "name": "Library parts",
+      "prs": [
+        2817
+      ]
+    },
+    {
+      "name": "Project and add-on",
+      "prs": [
+        2711,
+        2726
+      ]
+    },
+    {
+      "name": "Test runner and checks",
+      "prs": [
+        2761,
+        2649,
+        1898
+      ]
+    },
+    {
+      "name": "Docs",
+      "prs": [
+        3173
+      ]
+    }
   ],
-
   "accepted_through_others": [
-    {"number": 3173, "replaces": 2687, "note": "our commit, carried on by a maintainer after a conflict"}
+    {
+      "number": 3173,
+      "replaces": 2687,
+      "note": "our commit, carried on by a maintainer after a conflict"
+    }
   ],
-
   "superseded": {
     "2784": "continued in #2817",
     "2687": "continued in #3173"
   },
-
   "carried": [
     {
       "layer": "ben/stable",
@@ -31,7 +100,13 @@
       "pr": 3312,
       "issue": 3310,
       "issue_file": "64",
-      "commits": ["0eba882f7", "a003bf952", "d10a7988d", "115fe6c3c", "7a76126a9"]
+      "commits": [
+        "0eba882f7",
+        "a003bf952",
+        "d10a7988d",
+        "115fe6c3c",
+        "7a76126a9"
+      ]
     },
     {
       "layer": "ben/stable",
@@ -41,24 +116,54 @@
       "pr": null,
       "issue": null,
       "issue_file": "68",
-      "commits": ["dfebde2d4", "ebe5f7ca1"]
+      "commits": [
+        "dfebde2d4",
+        "ebe5f7ca1"
+      ]
     },
     {
       "layer": "ben/stable",
       "item": "GetCollisions gives the 3D window's answer from any window",
       "why": "From a plan whose renovation filter hides either element, or from a Layout, joined walls read as colliding. The clash check ran only with the 3D window in front and stopped three times on 7 Dec.",
       "branch": "collisions-from-any-window",
-      "pr": null,
+      "pr": 3750,
       "issue": null,
       "issue_file": "84 (and 65)",
-      "commits": ["cdd705b25", "f6d02f4f5", "8fcf7458d", "f1be669e0", "c13a6d7eb"]
+      "commits": [
+        "cdd705b25",
+        "f6d02f4f5",
+        "8fcf7458d",
+        "f1be669e0",
+        "c13a6d7eb"
+      ]
     }
   ],
-
   "waiting": [
-    {"issue": 3746, "what": "GetUnusedAttributes lists a layer as unused when only an MEP Favorite uses it", "note": "Upstream's bot has a fix open as #3747. Until then, check ExportFavorites before deleting a layer.", "issue_file": "62"},
-    {"issue": 3310, "what": "DeleteElements fails on elements the renovation filter hides", "note": "Our draft #3312 fixes it; it is in ben/stable already.", "issue_file": "64"},
-    {"issue": 2614, "what": "Set3DFilterAndCutSettings hides every MEP route in 3D", "note": "Closed upstream by #2616, but it still reproduces on our bench. Workaround: open a saved 3D view instead.", "issue_file": "17", "still_fails": true},
-    {"issue": 2433, "what": "Writing a Shell's custom edge surfaces", "note": "Closed upstream by #3112, but the edgeMaterials write still stores nothing (29.2.1 and 30.0.0). Next: a GUI read-back test, then post on #2433.", "issue_file": "06", "still_fails": true}
+    {
+      "issue": 3746,
+      "what": "GetUnusedAttributes lists a layer as unused when only an MEP Favorite uses it",
+      "note": "Upstream's bot has a fix open as #3747. Until then, check ExportFavorites before deleting a layer.",
+      "issue_file": "62"
+    },
+    {
+      "issue": 3310,
+      "what": "DeleteElements fails on elements the renovation filter hides",
+      "note": "Our draft #3312 fixes it; it is in ben/stable already.",
+      "issue_file": "64"
+    },
+    {
+      "issue": 2614,
+      "what": "Set3DFilterAndCutSettings hides every MEP route in 3D",
+      "note": "Closed upstream by #2616, but it still reproduces on our bench. Workaround: open a saved 3D view instead.",
+      "issue_file": "17",
+      "still_fails": true
+    },
+    {
+      "issue": 2433,
+      "what": "Writing a Shell's custom edge surfaces",
+      "note": "Closed upstream by #3112, but the edgeMaterials write still stores nothing (29.2.1 and 30.0.0). Next: a GUI read-back test, then post on #2433.",
+      "issue_file": "06",
+      "still_fails": true
+    }
   ]
 }

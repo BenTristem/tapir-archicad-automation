@@ -358,6 +358,16 @@
   "open": [
    {
     "closedAt": null,
+    "headRefName": "collisions-from-any-window",
+    "isDraft": true,
+    "mergedAt": null,
+    "number": 3750,
+    "state": "OPEN",
+    "title": "GetCollisions: give the same answer from any window",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3750"
+   },
+   {
+    "closedAt": null,
     "headRefName": "delete-elements-hidden-by-renovation-filter",
     "isDraft": true,
     "mergedAt": null,
@@ -1600,7 +1610,7 @@
     "item": "GetCollisions gives the 3D window's answer from any window",
     "why": "From a plan whose renovation filter hides either element, or from a Layout, joined walls read as colliding. The clash check ran only with the 3D window in front and stopped three times on 7 Dec.",
     "branch": "collisions-from-any-window",
-    "pr": null,
+    "pr": 3750,
     "issue": null,
     "issue_file": "84 (and 65)",
     "commits": [
@@ -1610,7 +1620,13 @@
      "f1be669e0",
      "c13a6d7eb"
     ],
-    "upstream": null
+    "upstream": {
+     "number": 3750,
+     "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3750",
+     "isDraft": true,
+     "state": "OPEN",
+     "mergedAt": null
+    }
    }
   ],
   "waiting": [
