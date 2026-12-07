@@ -13,5 +13,5 @@ To update: edit `curated.json` for what changed, run `python3 -I artifacts/fork-
 [--tag <release>]`, fix any "check failed" lines it prints (a commit on top of the release that no carried
 change lists), then publish `index.html` with the Artifact tool to the URL above.
 
-This page lives on branch `ben/artifacts` (worktree `.claude/worktrees/artifacts`), off `ben/next`, so its commits stay out of
+This page lives on branch `ben/artifacts` (worktree `.claude/worktrees/artifacts`, branched from `main`), so its commits stay out of
 the builds and out of the "carried on top" check.
