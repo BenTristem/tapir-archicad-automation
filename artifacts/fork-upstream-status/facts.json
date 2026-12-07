@@ -7,13 +7,13 @@
   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/releases/tag/2.2.0"
  },
  "refs": {
-  "ben/stable": "c13a6d7eb",
-  "ben/next": "c13a6d7eb",
+  "ben/stable": "ba2d6f996",
+  "ben/next": "ba2d6f996",
   "tag": "cc66ec774"
  },
  "installed": {
-  "29": "f1be669e0",
-  "30": "c13a6d7eb"
+  "29": "373122213",
+  "30": "373122213"
  },
  "prs": {
   "merged": [
@@ -356,6 +356,16 @@
    }
   ],
   "open": [
+   {
+    "closedAt": null,
+    "headRefName": "create-model-elements-from-any-window",
+    "isDraft": true,
+    "mergedAt": null,
+    "number": 3751,
+    "state": "OPEN",
+    "title": "Create morphs and MEP elements in the model from any window",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3751"
+   },
    {
     "closedAt": null,
     "headRefName": "collisions-from-any-window",
@@ -1205,6 +1215,31 @@
  },
  "stable_commits": [
   {
+   "sha": "ba2d6f996",
+   "date": "2026-12-07",
+   "subject": "Any-window create check: say the refusals were 2.2.0's"
+  },
+  {
+   "sha": "c1658780f",
+   "date": "2026-12-07",
+   "subject": "Docs: regenerate command docs for our changed commands"
+  },
+  {
+   "sha": "373122213",
+   "date": "2026-12-07",
+   "subject": "ModelDatabaseScope: remove the old class body the rename left behind"
+  },
+  {
+   "sha": "8b6ffd18e",
+   "date": "2026-12-07",
+   "subject": "Create morphs and MEP elements in the model from any window"
+  },
+  {
+   "sha": "9425d3cb5",
+   "date": "2026-12-07",
+   "subject": "Move FloorPlanDatabaseFor3DModel to CommandBase.hpp"
+  },
+  {
    "sha": "c13a6d7eb",
    "date": "2026-12-07",
    "subject": "GetCollisions check: from the plan under a hiding filter, a Layout, 3D"
@@ -1465,13 +1500,22 @@
   "archicad-addon/Sources/AddOnMain.cpp",
   "archicad-addon/Sources/CommandBase.hpp",
   "archicad-addon/Sources/ElementCommands.cpp",
+  "archicad-addon/Sources/ExtendedElementCommands.cpp",
   "archicad-addon/Sources/FavoritesCommands.cpp",
   "archicad-addon/Sources/MEPCommands.cpp",
   "archicad-addon/Sources/MEPCommands.hpp",
+  "archicad-addon/Sources/Model3DCommands.cpp",
   "archicad-addon/Sources/NavigatorCommands.cpp",
   "archicad-addon/Test/checks/create_favorites_from_mep_routes.json",
+  "archicad-addon/Test/checks/create_model_elements_from_any_window.json",
   "archicad-addon/Test/checks/delete_elements_hidden_by_renovation_filter.json",
-  "archicad-addon/Test/checks/get_collisions_from_any_window.json"
+  "archicad-addon/Test/checks/get_collisions_from_any_window.json",
+  "docs/archicad-addon/command_definitions.js",
+  "docs/commands/element.json",
+  "docs/commands/element.md",
+  "docs/commands/favorites.json",
+  "docs/commands/favorites.md",
+  "docs/llms-full.txt"
  ],
  "next_files": [],
  "curated": {
@@ -1627,6 +1671,41 @@
      "state": "OPEN",
      "mergedAt": null
     }
+   },
+   {
+    "layer": "ben/stable",
+    "item": "Morphs and MEP elements are created in the model from any window",
+    "why": "With a Layout, section, elevation or 3D window in front, CreateMorphs refused ('Failed to create morph.') and MEP routes and terminals went into the Layout's database, where later calls crashed Archicad.",
+    "branch": "create-model-elements-from-any-window",
+    "pr": 3751,
+    "issue": null,
+    "issue_file": "83 (and 75)",
+    "commits": [
+     "9425d3cb5",
+     "8b6ffd18e",
+     "373122213",
+     "ba2d6f996"
+    ],
+    "upstream": {
+     "number": 3751,
+     "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/pull/3751",
+     "isDraft": true,
+     "state": "OPEN",
+     "mergedAt": null
+    }
+   },
+   {
+    "layer": "ben/stable",
+    "item": "Command docs describe our changed commands",
+    "why": "So `ac.py --schema` and agents read DeleteElements, GetCollisions and the MEP favorites as the installed add-on has them; upstream regenerates its own docs at release.",
+    "branch": "ben/next (fork only)",
+    "pr": null,
+    "issue": null,
+    "issue_file": "85",
+    "commits": [
+     "c1658780f"
+    ],
+    "upstream": null
    }
   ],
   "waiting": [
