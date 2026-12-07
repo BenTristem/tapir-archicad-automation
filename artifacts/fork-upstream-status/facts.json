@@ -7,13 +7,13 @@
   "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/releases/tag/2.2.0"
  },
  "refs": {
-  "ben/stable": "7a76126a9",
+  "ben/stable": "c13a6d7eb",
   "ben/next": "c13a6d7eb",
   "tag": "cc66ec774"
  },
  "installed": {
   "29": "f1be669e0",
-  "30": "7a76126a9"
+  "30": "c13a6d7eb"
  },
  "prs": {
   "merged": [
@@ -1195,6 +1195,31 @@
  },
  "stable_commits": [
   {
+   "sha": "c13a6d7eb",
+   "date": "2026-12-07",
+   "subject": "GetCollisions check: from the plan under a hiding filter, a Layout, 3D"
+  },
+  {
+   "sha": "f1be669e0",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: don't change the plan's filter with a Layout in front"
+  },
+  {
+   "sha": "8fcf7458d",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: leave the window's filter alone when it already shows all"
+  },
+  {
+   "sha": "f6d02f4f5",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: use the project's first filter that shows every element"
+  },
+  {
+   "sha": "cdd705b25",
+   "date": "2026-12-07",
+   "subject": "GetCollisions: give the same answer from any window"
+  },
+  {
    "sha": "7a76126a9",
    "date": "2026-12-07",
    "subject": "DeleteElements: put the front window's renovation filter back too"
@@ -1425,33 +1450,7 @@
    "subject": "Modify a part of the embedded library in a temporary copy"
   }
  ],
- "next_commits": [
-  {
-   "sha": "c13a6d7eb",
-   "date": "2026-12-07",
-   "subject": "GetCollisions check: from the plan under a hiding filter, a Layout, 3D"
-  },
-  {
-   "sha": "f1be669e0",
-   "date": "2026-12-07",
-   "subject": "GetCollisions: don't change the plan's filter with a Layout in front"
-  },
-  {
-   "sha": "8fcf7458d",
-   "date": "2026-12-07",
-   "subject": "GetCollisions: leave the window's filter alone when it already shows all"
-  },
-  {
-   "sha": "f6d02f4f5",
-   "date": "2026-12-07",
-   "subject": "GetCollisions: use the project's first filter that shows every element"
-  },
-  {
-   "sha": "cdd705b25",
-   "date": "2026-12-07",
-   "subject": "GetCollisions: give the same answer from any window"
-  }
- ],
+ "next_commits": [],
  "carried_files": [
   "archicad-addon/Sources/AddOnMain.cpp",
   "archicad-addon/Sources/CommandBase.hpp",
@@ -1461,13 +1460,10 @@
   "archicad-addon/Sources/MEPCommands.hpp",
   "archicad-addon/Sources/NavigatorCommands.cpp",
   "archicad-addon/Test/checks/create_favorites_from_mep_routes.json",
-  "archicad-addon/Test/checks/delete_elements_hidden_by_renovation_filter.json"
- ],
- "next_files": [
-  "archicad-addon/Sources/AddOnMain.cpp",
-  "archicad-addon/Sources/ElementCommands.cpp",
+  "archicad-addon/Test/checks/delete_elements_hidden_by_renovation_filter.json",
   "archicad-addon/Test/checks/get_collisions_from_any_window.json"
  ],
+ "next_files": [],
  "curated": {
   "_about": "Hand-kept facts that build.py can't read from git or GitHub: the theme of each merged PR, what each carried change is for, and the upstream issues we wait on. Everything else (PR and issue states, dates, commits) build.py reads live.",
   "themes": [
@@ -1600,7 +1596,7 @@
     "upstream": null
    },
    {
-    "layer": "ben/next",
+    "layer": "ben/stable",
     "item": "GetCollisions gives the 3D window's answer from any window",
     "why": "From a plan whose renovation filter hides either element, or from a Layout, joined walls read as colliding. The clash check ran only with the 3D window in front and stopped three times on 7 Dec.",
     "branch": "collisions-from-any-window",

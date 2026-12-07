@@ -44,7 +44,7 @@
       "commits": ["dfebde2d4", "ebe5f7ca1"]
     },
     {
-      "layer": "ben/next",
+      "layer": "ben/stable",
       "item": "GetCollisions gives the 3D window's answer from any window",
       "why": "From a plan whose renovation filter hides either element, or from a Layout, joined walls read as colliding. The clash check ran only with the 3D window in front and stopped three times on 7 Dec.",
       "branch": "collisions-from-any-window",

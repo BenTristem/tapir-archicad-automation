@@ -18,6 +18,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+# The main checkout, which holds the untracked .claude/test-bench (this page lives in a worktree on ben/artifacts).
+MAIN_CHECKOUT = Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=HERE,
+                                    capture_output=True, text=True, check=True).stdout.strip()).parent
 UPSTREAM = "ENZYME-APD/tapir-archicad-automation"
 AUTHOR = "BenTristem"
 GITHUB = f"https://github.com/{UPSTREAM}"
@@ -38,7 +41,7 @@ def git_commits(range_):
 
 def installed_commits():
     """The commit in each installed bundle's net.tristem.tapir.commit attribute, by Archicad version."""
-    sys.path.insert(0, str(REPO / ".claude" / "test-bench"))
+    sys.path.insert(0, str(MAIN_CHECKOUT / ".claude" / "test-bench"))
     try:
         import archicad_installs
     except ImportError:
