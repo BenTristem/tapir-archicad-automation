@@ -2,7 +2,7 @@
 
 # Tapir commands: Application Commands
 
-The 43 commands of this group, with their parameters, results and examples. Every group and how a command is sent: [commands.md](https://archicad-api.com/commands.md).
+The 45 commands of this group, with their parameters, results and examples. Every group and how a command is sent: [commands.md](https://archicad-api.com/commands.md).
 
 ## Application Commands
 
@@ -463,6 +463,42 @@ Parameters: none.
 Grasshopper: `ChangeWindowComponent`
 
 Example: [archicad-addon/Examples/Application/ChangeWindow.py](https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/Application/ChangeWindow.py): Switches to the floor plan of the lowest story with ChangeWindow, then back to the window that was open.
+
+### GetAppCommands
+
+Lists Archicad's menu commands (its command table, the commands of add-ons included) with their id, menu text, category, whether they are enabled or ticked now and whether they open a dialog, optionally only those whose text contains a given text. ExecuteAppCommand runs one by its id.
+
+Group: Application Commands. Added in Tapir 2.2.1. Docs: https://archicad-api.com/archicad-addon/#GetAppCommands
+
+Parameters:
+
+- `text` (string): Only the commands whose menu text contains this text, ignoring case, e.g. 'Undo' or 'Close'. The texts are in the language of Archicad. Default: every command.
+
+Returns:
+
+- `appCommands` (array of object, required): The commands of Archicad's command table (the menu items, the commands of add-ons included) that have a menu text, sorted by their text.
+  - `appCommandId` (AppCommandId, required)
+  - `text` (string, required): The menu text as Archicad shows it now, in its language. Some commands change it with the project's state, e.g. 'Undo Create Morph'.
+  - `category` (string, required): The command's category in the Work Environment's shortcut and menu lists, e.g. 'Edit'.
+  - `isEnabled` (boolean, required): Whether the menu item can be chosen now. ExecuteAppCommand refuses a command that is not enabled.
+  - `isChecked` (boolean, required): Whether the menu item shows a tick, for the commands that switch something on and off.
+  - `opensDialog` (boolean, required): The menu text ends with an ellipsis, so the command opens a dialog. ExecuteAppCommand refuses it, as a modal dialog stops Archicad answering any call until someone closes it. It also refuses File > New & Reset All, Save, Quit and Close Project, which can ask whether to save, and Close Tab while the Floor Plan is current, as its tab is the project window.
+
+Example: [archicad-addon/Examples/Application/GetAppCommands.py](https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/Application/GetAppCommands.py): Lists Archicad's menu commands whose text contains 'Undo' with GetAppCommands. Each has the appCommandId ExecuteAppCommand takes, its menu text in the language of Archicad, its category, whether it is enabled or ticked now and whether it opens a dialog. Leave out 'text' to list every command.
+
+### ExecuteAppCommand
+
+Runs one of Archicad's menu commands by the id GetAppCommands returns, as a click on its menu item would, e.g. Undo, Redo or Window > Close Tab (the current tab). Archicad runs it after answering, so the next call sees its result. Given the menu text GetAppCommands returned (e.g. 'Undo Create Morph'), it runs the command only while the text is still the same, so an Undo can't take back another script's step. A command that is not enabled now, or whose menu text ends with an ellipsis because it opens a dialog, is refused, and so are File > New & Reset All, Save, Quit and Close Project, which can ask whether to save, Close Tab while the Floor Plan is current (its tab is the project window) and any command while a dialog is open: a modal dialog would stop Archicad answering any call until someone closes it.
+
+Group: Application Commands. Added in Tapir 2.2.1. Docs: https://archicad-api.com/archicad-addon/#ExecuteAppCommand
+
+Parameters:
+
+- `appCommandId` (AppCommandId, required)
+- `text` (string): Run the command only if its menu text is exactly this now, as GetAppCommands returned it, e.g. 'Undo Create Morph'. An Undo given the text of the step it should take back is refused when another script or the user has made a step since. Default: any text.
+
+
+Example: [archicad-addon/Examples/Application/ExecuteAppCommand.py](https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/Application/ExecuteAppCommand.py): Undoes the last step with ExecuteAppCommand, as Edit > Undo would, when there is one to undo. Edit > Undo is command 769 in every language (Edit > Redo is 770, Window > Close Tab 2582). Its menu text names the step, e.g. 'Undo Create Morphs / Ground Floor'. Archicad runs the command after answering, so the next call sees its result. A command that is not enabled, or that opens a dialog, is refused.
 
 ### GetContainingDatabases
 
@@ -1016,6 +1052,13 @@ boolean (true): Present, and true, only in the response of a dry run (the dryRun
 ### ElementType
 
 string ("Wall", "Column", "Beam", "Window", "Door", "Object", "Lamp", "Slab", "Roof", "Mesh", "Dimension", "RadialDimension", ...): The type of an element.
+
+### AppCommandId
+
+object: The identifier of a command of Archicad's command table (a menu item), as GetAppCommands returns it. The ids of Archicad's own commands do not depend on its language.
+- `commandId` (integer, required): The command's number.
+- `developerId` (integer, required): The developer id of the add-on that adds the command; 0 for Archicad's own commands.
+- `productId` (integer, required): The local id of the add-on that adds the command; 0 for Archicad's own commands.
 
 ### WindowType
 

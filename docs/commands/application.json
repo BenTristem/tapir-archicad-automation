@@ -1244,6 +1244,114 @@
    "docsUrl": "https://archicad-api.com/archicad-addon/#ChangeWindow"
   },
   {
+   "name": "GetAppCommands",
+   "group": "Application Commands",
+   "version": "2.2.1",
+   "description": "Lists Archicad's menu commands (its command table, the commands of add-ons included) with their id, menu text, category, whether they are enabled or ticked now and whether they open a dialog, optionally only those whose text contains a given text. ExecuteAppCommand runs one by its id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Only the commands whose menu text contains this text, ignoring case, e.g. 'Undo' or 'Close'. The texts are in the language of Archicad. Default: every command."
+     }
+    },
+    "additionalProperties": false,
+    "required": []
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "appCommands": {
+      "type": "array",
+      "description": "The commands of Archicad's command table (the menu items, the commands of add-ons included) that have a menu text, sorted by their text.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "appCommandId": {
+         "$ref": "#/AppCommandId"
+        },
+        "text": {
+         "type": "string",
+         "description": "The menu text as Archicad shows it now, in its language. Some commands change it with the project's state, e.g. 'Undo Create Morph'."
+        },
+        "category": {
+         "type": "string",
+         "description": "The command's category in the Work Environment's shortcut and menu lists, e.g. 'Edit'."
+        },
+        "isEnabled": {
+         "type": "boolean",
+         "description": "Whether the menu item can be chosen now. ExecuteAppCommand refuses a command that is not enabled."
+        },
+        "isChecked": {
+         "type": "boolean",
+         "description": "Whether the menu item shows a tick, for the commands that switch something on and off."
+        },
+        "opensDialog": {
+         "type": "boolean",
+         "description": "The menu text ends with an ellipsis, so the command opens a dialog. ExecuteAppCommand refuses it, as a modal dialog stops Archicad answering any call until someone closes it. It also refuses File > New & Reset All, Save, Quit and Close Project, which can ask whether to save, and Close Tab while the Floor Plan is current, as its tab is the project window."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "appCommandId",
+        "text",
+        "category",
+        "isEnabled",
+        "isChecked",
+        "opensDialog"
+       ]
+      }
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "appCommands"
+    ]
+   },
+   "grasshopperComponents": [],
+   "example": {
+    "path": "archicad-addon/Examples/Application/GetAppCommands.py",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/Application/GetAppCommands.py",
+    "description": "Lists Archicad's menu commands whose text contains 'Undo' with GetAppCommands. Each has the appCommandId ExecuteAppCommand takes, its menu text in the language of Archicad, its category, whether it is enabled or ticked now and whether it opens a dialog. Leave out 'text' to list every command.",
+    "code": "\"\"\"Lists Archicad's menu commands whose text contains 'Undo' with GetAppCommands.\n\nEach has the appCommandId ExecuteAppCommand takes, its menu text in the language of Archicad, its category,\nwhether it is enabled or ticked now and whether it opens a dialog. Leave out 'text' to list every command.\n\"\"\"\nimport aclib\n\nresult = aclib.RunTapirCommand ('GetAppCommands', {'text': 'Undo'})\n\nfor appCommand in result['appCommands']:\n    print (appCommand)\n"
+   },
+   "docsUrl": "https://archicad-api.com/archicad-addon/#GetAppCommands"
+  },
+  {
+   "name": "ExecuteAppCommand",
+   "group": "Application Commands",
+   "version": "2.2.1",
+   "description": "Runs one of Archicad's menu commands by the id GetAppCommands returns, as a click on its menu item would, e.g. Undo, Redo or Window > Close Tab (the current tab). Archicad runs it after answering, so the next call sees its result. Given the menu text GetAppCommands returned (e.g. 'Undo Create Morph'), it runs the command only while the text is still the same, so an Undo can't take back another script's step. A command that is not enabled now, or whose menu text ends with an ellipsis because it opens a dialog, is refused, and so are File > New & Reset All, Save, Quit and Close Project, which can ask whether to save, Close Tab while the Floor Plan is current (its tab is the project window) and any command while a dialog is open: a modal dialog would stop Archicad answering any call until someone closes it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "appCommandId": {
+      "$ref": "#/AppCommandId"
+     },
+     "text": {
+      "type": "string",
+      "description": "Run the command only if its menu text is exactly this now, as GetAppCommands returned it, e.g. 'Undo Create Morph'. An Undo given the text of the step it should take back is refused when another script or the user has made a step since. Default: any text."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "appCommandId"
+    ]
+   },
+   "outputSchema": {
+    "$ref": "#/ExecutionResult"
+   },
+   "grasshopperComponents": [],
+   "example": {
+    "path": "archicad-addon/Examples/Application/ExecuteAppCommand.py",
+    "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/Application/ExecuteAppCommand.py",
+    "description": "Undoes the last step with ExecuteAppCommand, as Edit > Undo would, when there is one to undo. Edit > Undo is command 769 in every language (Edit > Redo is 770, Window > Close Tab 2582). Its menu text names the step, e.g. 'Undo Create Morphs / Ground Floor'. Archicad runs the command after answering, so the next call sees its result. A command that is not enabled, or that opens a dialog, is refused.",
+    "code": "\"\"\"Undoes the last step with ExecuteAppCommand, as Edit > Undo would, when there is one to undo.\n\nEdit > Undo is command 769 in every language (Edit > Redo is 770, Window > Close Tab 2582). Its menu text names the\nstep, e.g. 'Undo Create Morphs / Ground Floor'. Archicad runs the command after answering, so the next call sees its\nresult. A command that is not enabled, or that opens a dialog, is refused.\n\"\"\"\nimport aclib\n\nundo = next ((c for c in aclib.RunTapirCommand ('GetAppCommands', {'text': 'Undo'})['appCommands']\n              if c['appCommandId'] == {'commandId': 769, 'developerId': 0, 'productId': 0}), None)\n\nif undo is None or not undo['isEnabled']:\n    print ('Nothing to undo.')\nelse:\n    # With the text, the Undo runs only if nobody has made another step since GetAppCommands.\n    aclib.PrintJson (aclib.RunTapirCommand ('ExecuteAppCommand', {'appCommandId': undo['appCommandId'], 'text': undo['text']}))\n"
+   },
+   "docsUrl": "https://archicad-api.com/archicad-addon/#ExecuteAppCommand"
+  },
+  {
    "name": "GetContainingDatabases",
    "group": "Application Commands",
    "version": "1.7.3",
@@ -2882,6 +2990,33 @@
     "ColumnSegment",
     "Opening",
     "Unknown"
+   ]
+  },
+  "AppCommandId": {
+   "type": "object",
+   "description": "The identifier of a command of Archicad's command table (a menu item), as GetAppCommands returns it. The ids of Archicad's own commands do not depend on its language.",
+   "properties": {
+    "commandId": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The command's number."
+    },
+    "developerId": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The developer id of the add-on that adds the command; 0 for Archicad's own commands."
+    },
+    "productId": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The local id of the add-on that adds the command; 0 for Archicad's own commands."
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "commandId",
+    "developerId",
+    "productId"
    ]
   },
   "WindowType": {

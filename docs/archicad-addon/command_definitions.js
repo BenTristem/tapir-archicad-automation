@@ -934,6 +934,94 @@ var gCommands = [{
         "$ref": "#/ExecutionResult"
     }
             },{
+                "name": "GetAppCommands",
+                "version": "2.2.1",
+                "description": "Lists Archicad's menu commands (its command table, the commands of add-ons included) with their id, menu text, category, whether they are enabled or ticked now and whether they open a dialog, optionally only those whose text contains a given text. ExecuteAppCommand runs one by its id.",
+                "inputScheme": {
+        "type": "object",
+        "properties": {
+            "text": {
+                "type": "string",
+                "description": "Only the commands whose menu text contains this text, ignoring case, e.g. 'Undo' or 'Close'. The texts are in the language of Archicad. Default: every command."
+            }
+        },
+        "additionalProperties": false,
+        "required": []
+    },
+                "outputScheme": {
+        "type": "object",
+        "properties": {
+            "appCommands": {
+                "type": "array",
+                "description": "The commands of Archicad's command table (the menu items, the commands of add-ons included) that have a menu text, sorted by their text.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "appCommandId": {
+                            "$ref": "#/AppCommandId"
+                        },
+                        "text": {
+                            "type": "string",
+                            "description": "The menu text as Archicad shows it now, in its language. Some commands change it with the project's state, e.g. 'Undo Create Morph'."
+                        },
+                        "category": {
+                            "type": "string",
+                            "description": "The command's category in the Work Environment's shortcut and menu lists, e.g. 'Edit'."
+                        },
+                        "isEnabled": {
+                            "type": "boolean",
+                            "description": "Whether the menu item can be chosen now. ExecuteAppCommand refuses a command that is not enabled."
+                        },
+                        "isChecked": {
+                            "type": "boolean",
+                            "description": "Whether the menu item shows a tick, for the commands that switch something on and off."
+                        },
+                        "opensDialog": {
+                            "type": "boolean",
+                            "description": "The menu text ends with an ellipsis, so the command opens a dialog. ExecuteAppCommand refuses it, as a modal dialog stops Archicad answering any call until someone closes it. It also refuses File > New & Reset All, Save, Quit and Close Project, which can ask whether to save, and Close Tab while the Floor Plan is current, as its tab is the project window."
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "appCommandId",
+                        "text",
+                        "category",
+                        "isEnabled",
+                        "isChecked",
+                        "opensDialog"
+                    ]
+                }
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "appCommands"
+        ]
+    }
+            },{
+                "name": "ExecuteAppCommand",
+                "version": "2.2.1",
+                "description": "Runs one of Archicad's menu commands by the id GetAppCommands returns, as a click on its menu item would, e.g. Undo, Redo or Window > Close Tab (the current tab). Archicad runs it after answering, so the next call sees its result. Given the menu text GetAppCommands returned (e.g. 'Undo Create Morph'), it runs the command only while the text is still the same, so an Undo can't take back another script's step. A command that is not enabled now, or whose menu text ends with an ellipsis because it opens a dialog, is refused, and so are File > New & Reset All, Save, Quit and Close Project, which can ask whether to save, Close Tab while the Floor Plan is current (its tab is the project window) and any command while a dialog is open: a modal dialog would stop Archicad answering any call until someone closes it.",
+                "inputScheme": {
+        "type": "object",
+        "properties": {
+            "appCommandId": {
+                "$ref": "#/AppCommandId"
+            },
+            "text": {
+                "type": "string",
+                "description": "Run the command only if its menu text is exactly this now, as GetAppCommands returned it, e.g. 'Undo Create Morph'. An Undo given the text of the step it should take back is refused when another script or the user has made a step since. Default: any text."
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "appCommandId"
+        ]
+    },
+                "outputScheme": {
+        "$ref": "#/ExecutionResult"
+    }
+            },{
                 "name": "GetContainingDatabases",
                 "version": "1.7.3",
                 "description": "Returns the database (window type, database id and name) that contains each of the given elements, from any database, not only the current one. Pass the windowType and databaseId to ChangeWindow to open it, for example to find an element placed on a layout.",
@@ -3304,11 +3392,11 @@ var gCommands = [{
             },
             "width": {
                 "type": "integer",
-                "description": "The width of the image in pixels."
+                "description": "The width of the image in pixels, as encoded (on a Retina Mac twice the window's size in points)."
             },
             "height": {
                 "type": "integer",
-                "description": "The height of the image in pixels."
+                "description": "The height of the image in pixels, as encoded (on a Retina Mac twice the window's size in points)."
             }
         },
         "additionalProperties": false,
@@ -19528,7 +19616,7 @@ var gCommands = [{
             },{
                 "name": "CreateFavoritesFromElements",
                 "version": "1.1.2",
-                "description": "Create favorites from the given elements. From Archicad 29 also from MEP elements (routes, terminals, accessories, equipment, fittings, flexible segments, branches and take-offs), with the settings Pick Up Parameters takes from them; for those the folder must exist.",
+                "description": "Create favorites from the given elements. From Archicad 29 also from MEP elements (routes, terminals, accessories, equipment, fittings, flexible segments, branches and take-offs; from Archicad 30 also electrical panels and devices), with the settings Pick Up Parameters takes from them, a route's with its segment and node settings; for those the folder must exist.",
                 "inputScheme": {
         "type": "object",
         "properties": {

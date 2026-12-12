@@ -2,7 +2,7 @@
 
 # Tapir commands
 
-All 842 commands Tapir adds to Archicad, by group, one line each. The file of each group has their parameters, results, Grasshopper components and examples; its JSON copy has the full schemas and the example code.
+All 844 commands Tapir adds to Archicad, by group, one line each. The file of each group has their parameters, results, Grasshopper components and examples; its JSON copy has the full schemas and the example code.
 
 ## How a Tapir command is sent
 
@@ -23,7 +23,7 @@ plugin send the same JSON. Every command is listed in [commands.md](https://arch
 
 ## Groups
 
-- [Application Commands](https://archicad-api.com/commands/application.md) ([JSON](https://archicad-api.com/commands/application.json)): 43 commands
+- [Application Commands](https://archicad-api.com/commands/application.md) ([JSON](https://archicad-api.com/commands/application.json)): 45 commands
 - [Project Commands](https://archicad-api.com/commands/project.md) ([JSON](https://archicad-api.com/commands/project.json)): 70 commands
 - [Custom Data Commands](https://archicad-api.com/commands/custom-data.md) ([JSON](https://archicad-api.com/commands/custom-data.json)): 2 commands
 - [Element Commands](https://archicad-api.com/commands/element.md) ([JSON](https://archicad-api.com/commands/element.json)): 206 commands
@@ -76,6 +76,8 @@ Parameters, results and examples: [commands/application.md](https://archicad-api
 - **GetCurrentWindowDrawingScale** (since 1.7.3): Returns the drawing scale of the current (active) window, the scale shown in the bottom bar, as its denominator: 100.0 for 1:100, 20.0 for 1:20.
 - **SetCurrentWindowDrawingScale** (since 1.7.3): Changes the drawing scale of the current (active) window, the scale shown in the bottom bar, to the given denominator: 100 for 1:100.
 - **ChangeWindow** (since 1.3.1): Changes the current (active) window to the given window.
+- **GetAppCommands** (since 2.2.1): Lists Archicad's menu commands (its command table, the commands of add-ons included) with their id, menu text, category, whether they are enabled or ticked now and whether they open a dialog, optionally only those whose text contains a given text.
+- **ExecuteAppCommand** (since 2.2.1): Runs one of Archicad's menu commands by the id GetAppCommands returns, as a click on its menu item would, e.g. Undo, Redo or Window > Close Tab (the current tab).
 - **GetContainingDatabases** (since 1.7.3): Returns the database (window type, database id and name) that contains each of the given elements, from any database, not only the current one.
 - **CloseWindows** (since 1.8.0): Closes the windows of the given databases (for example layouts, sections or details opened earlier with ChangeWindow), with one execution result per window; a window Archicad cannot close gets a failed result.
 - **RebuildCurrentDatabase** (since 1.8.0): Rebuilds the current database, the one the API works on (see ChangeWindow).

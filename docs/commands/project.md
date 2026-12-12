@@ -856,8 +856,8 @@ Parameters:
 Returns:
 
 - `image` (string, required): The base64 encoded image, in the requested format.
-- `width` (integer, required): The width of the image in pixels.
-- `height` (integer, required): The height of the image in pixels.
+- `width` (integer, required): The width of the image in pixels, as encoded (on a Retina Mac twice the window's size in points).
+- `height` (integer, required): The height of the image in pixels, as encoded (on a Retina Mac twice the window's size in points).
 
 Grasshopper: `GetCurrentViewImageComponent`
 

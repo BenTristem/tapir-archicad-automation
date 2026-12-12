@@ -99,7 +99,7 @@ Example: [archicad-addon/Examples/Favorites/ApplyFavoritesToElementDefaults.py](
 
 ### CreateFavoritesFromElements
 
-Create favorites from the given elements. From Archicad 29 also from MEP elements (routes, terminals, accessories, equipment, fittings, flexible segments, branches and take-offs), with the settings Pick Up Parameters takes from them; for those the folder must exist.
+Create favorites from the given elements. From Archicad 29 also from MEP elements (routes, terminals, accessories, equipment, fittings, flexible segments, branches and take-offs; from Archicad 30 also electrical panels and devices), with the settings Pick Up Parameters takes from them, a route's with its segment and node settings; for those the folder must exist.
 
 Group: Favorites Commands. Added in Tapir 1.1.2. Docs: https://archicad-api.com/archicad-addon/#CreateFavoritesFromElements
 

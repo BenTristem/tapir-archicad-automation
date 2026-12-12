@@ -2233,11 +2233,11 @@
      },
      "width": {
       "type": "integer",
-      "description": "The width of the image in pixels."
+      "description": "The width of the image in pixels, as encoded (on a Retina Mac twice the window's size in points)."
      },
      "height": {
       "type": "integer",
-      "description": "The height of the image in pixels."
+      "description": "The height of the image in pixels, as encoded (on a Retina Mac twice the window's size in points)."
      }
     },
     "additionalProperties": false,
